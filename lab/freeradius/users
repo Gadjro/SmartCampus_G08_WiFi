@@ -16,6 +16,12 @@ etudiant.ruth@campus.test Cleartext-Password := "__STUDENT_TEST_PASSWORD__"
 	Tunnel-Private-Group-Id = "30",
 	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 30 - Etudiants)"
 
+etudiant.koffi@campus.test Cleartext-Password := "__STUDENT_TEST_PASSWORD__"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "30",
+	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 30 - Etudiants)"
+
 prof.reseaux@campus.test Cleartext-Password := "__TEACHER_TEST_PASSWORD__"
 	Tunnel-Type = VLAN,
 	Tunnel-Medium-Type = IEEE-802,
