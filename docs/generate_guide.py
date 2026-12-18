@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Génère le Guide Pédagogique & Explicatif du Projet Groupe 08 (Smart Campus UPL)."""
+"""
+Génère le Guide Pédagogique v2 (Ultra-clair, raconté comme une histoire,
+avec l'ordre exact, les logiciels, le pourquoi et le sens des liaisons).
+Binôme : BROU TRACY & ZAO RUTH — Groupe 08 (Smart Campus UPL)
+"""
 
 import base64
 from pathlib import Path
@@ -25,13 +29,13 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>Guide Pédagogique — Projet Groupe 08 Smart Campus UPL</title>
+<title>Comprendre le Projet Groupe 08 — Histoire &amp; Logique Complète</title>
 <style>
   @page {{
     size: A4;
     margin: 22mm 18mm 22mm 18mm;
     @bottom-left {{
-      content: "Guide Pédagogique — Groupe 08 · Wi-Fi & Mobilité (Smart Campus UPL)";
+      content: "Guide Pédagogique — Groupe 08 · Smart Campus UPL";
       font-family: "DejaVu Sans", Arial, sans-serif;
       font-size: 8.5pt;
       color: #4b5563;
@@ -45,14 +49,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     }}
   }}
   @page :first {{
-    margin: 18mm 18mm 18mm 22mm;
+    margin: 22mm 18mm 22mm 18mm;
     @bottom-left {{ content: none; }}
     @bottom-right {{ content: none; }}
   }}
 
-  * {{
-    box-sizing: border-box;
-  }}
+  * {{ box-sizing: border-box; }}
 
   body {{
     font-family: "DejaVu Sans", Arial, sans-serif;
@@ -64,11 +66,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     padding: 0;
   }}
 
-  /* Page de garde avec bande verticale fine à gauche */
   .cover {{
     page-break-after: always;
-    position: relative;
-    min-height: 252mm;
+    min-height: 248mm;
     padding-left: 14mm;
     border-left: 5px solid #065f46;
     display: flex;
@@ -80,7 +80,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 12px;
+    padding-bottom: 14px;
     border-bottom: 1.5px solid #a7f3d0;
   }}
 
@@ -96,22 +96,16 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     text-align: right;
   }}
 
-  .header-side img {{
-    height: 52px;
-    width: auto;
-  }}
+  .header-side img {{ height: 54px; width: auto; }}
 
   .header-text {{
     font-size: 8.5pt;
-    line-height: 1.35;
+    line-height: 1.4;
     color: #065f46;
     font-weight: bold;
   }}
 
-  .cover-main {{
-    margin-top: 28mm;
-    margin-bottom: 20mm;
-  }}
+  .cover-main {{ margin-top: 22mm; margin-bottom: 16mm; }}
 
   .badge {{
     display: inline-block;
@@ -119,25 +113,24 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     color: #065f46;
     border: 1px solid #a7f3d0;
     padding: 5px 14px;
-    border-radius: 20px;
+    border-radius: 4px;
     font-size: 9pt;
     font-weight: bold;
-    letter-spacing: 0.5px;
     text-transform: uppercase;
     margin-bottom: 16px;
   }}
 
   .cover-title {{
-    font-size: 22pt;
-    line-height: 1.25;
+    font-size: 21pt;
+    line-height: 1.3;
     color: #065f46;
     font-weight: bold;
     margin: 0 0 14px 0;
   }}
 
   .cover-subtitle {{
-    font-size: 12pt;
-    line-height: 1.55;
+    font-size: 11pt;
+    line-height: 1.65;
     color: #374151;
     margin: 0 0 24px 0;
   }}
@@ -149,20 +142,19 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     border-radius: 0 6px 6px 0;
   }}
 
-  .cover-box p {{
-    margin: 6px 0;
-    font-size: 10pt;
-  }}
+  .cover-box p {{ margin: 6px 0; font-size: 10.5pt; text-align: left; }}
 
   .cover-footer {{
     border-top: 1px solid #a7f3d0;
     padding-top: 12px;
-    font-size: 9.5pt;
+    font-size: 9pt;
     color: #4b5563;
+    display: flex;
+    justify-content: space-between;
   }}
 
   h1 {{
-    font-size: 16pt;
+    font-size: 15.5pt;
     color: #065f46;
     border-bottom: 2px solid #065f46;
     padding-bottom: 6px;
@@ -172,54 +164,56 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   }}
 
   h2 {{
-    font-size: 12.5pt;
+    font-size: 12pt;
     color: #065f46;
     margin-top: 18px;
     margin-bottom: 8px;
     page-break-after: avoid;
   }}
 
-  p {{
-    margin: 0 0 10px 0;
-    text-align: justify;
-  }}
+  p {{ margin: 0 0 11px 0; text-align: justify; }}
 
-  .story-card {{
+  .card {{
     background: #ecfdf5;
     border: 1px solid #a7f3d0;
     border-left: 4px solid #065f46;
-    border-radius: 6px;
-    padding: 13px 16px;
-    margin: 12px 0 16px 0;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin: 10px 0 14px 0;
     page-break-inside: avoid;
   }}
 
-  .story-card-title {{
+  .card-title {{
     font-weight: bold;
     color: #065f46;
-    font-size: 10.5pt;
     margin-bottom: 5px;
+    font-size: 10.5pt;
   }}
 
-  .why-box {{
+  .step-box {{
     background: #ffffff;
     border: 1.5px solid #065f46;
     border-radius: 6px;
     padding: 12px 16px;
-    margin: 12px 0 16px 0;
+    margin: 10px 0 12px 0;
     page-break-inside: avoid;
   }}
 
-  .why-box-title {{
+  .step-num {{
+    display: inline-block;
+    background: #065f46;
+    color: #ffffff;
     font-weight: bold;
-    color: #065f46;
-    margin-bottom: 4px;
+    font-size: 9pt;
+    padding: 2px 9px;
+    border-radius: 12px;
+    margin-right: 8px;
   }}
 
   table {{
     width: 100%;
     border-collapse: collapse;
-    margin: 12px 0 18px 0;
+    margin: 12px 0 16px 0;
     font-size: 9.5pt;
     page-break-inside: avoid;
   }}
@@ -229,7 +223,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     color: #ffffff;
     text-align: left;
     padding: 8px 10px;
-    font-weight: bold;
   }}
 
   td {{
@@ -238,9 +231,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     vertical-align: top;
   }}
 
-  tr:nth-child(even) td {{
-    background: #ecfdf5;
-  }}
+  tr:nth-child(even) td {{ background: #ecfdf5; }}
 
   code {{
     font-family: "DejaVu Sans Mono", monospace;
@@ -251,31 +242,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     border-radius: 3px;
   }}
 
-  pre {{
-    font-family: "DejaVu Sans Mono", monospace;
-    font-size: 8.5pt;
-    line-height: 1.45;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    border-left: 4px solid #065f46;
-    padding: 10px 14px;
-    border-radius: 4px;
-    overflow-x: auto;
-    page-break-inside: avoid;
-  }}
-
-  .page-break {{
-    page-break-before: always;
-  }}
-
-  ul {{
-    margin: 6px 0 12px 0;
-    padding-left: 20px;
-  }}
-
-  li {{
-    margin-bottom: 6px;
-  }}
+  .page-break {{ page-break-before: always; }}
 </style>
 </head>
 <body>
@@ -284,251 +251,239 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 <div class="cover">
   <div class="cover-header">
     <div class="header-side">
-      <img src="data:image/png;base64,{logo_left_b64}" alt="Logo UTT LOKO">
+      <img src="data:image/png;base64,{logo_left_b64}" alt="UTT LOKO">
       <div class="header-text">Université Tertiaire &amp; Technologique LOKO</div>
     </div>
     <div class="header-side right">
       <div class="header-text">République de Côte d'Ivoire<br>Union · Discipline · Travail</div>
-      <img src="data:image/png;base64,{logo_right_b64}" alt="Armoiries Côte d'Ivoire">
+      <img src="data:image/png;base64,{logo_right_b64}" alt="Côte d'Ivoire">
     </div>
   </div>
 
   <div class="cover-main">
-    <div class="badge">Guide Pédagogique &amp; Explication Complète</div>
-    <h1 class="cover-title" style="border:none; font-size:21pt;">Comprendre le Projet Groupe 08 :<br>Réseau Wi-Fi et Mobilité du Smart Campus</h1>
+    <div class="badge">Guide Simple pour Tout Comprendre</div>
+    <h1 class="cover-title" style="border:none;">Le Projet Groupe 08 raconté comme une Histoire :<br>Logique, Logiciels, Ordre des Étapes et Termes Clés</h1>
     <p class="cover-subtitle">
-      L'histoire complète expliquée simplement, le dictionnaire des termes techniques,
-      le rôle de chaque logiciel (OpenWrt, hostapd, FreeRADIUS, Docker) et le pourquoi
-      de chaque choix de configuration et de test.
+      Comprendre facilement pourquoi on fait chaque étape, dans quel ordre les appareils
+      se parlent, à quoi sert chaque logiciel et ce que signifie chaque mot technique.
     </p>
 
     <div class="cover-box">
       <p><strong>Binôme :</strong> BROU TRACY &amp; ZAO RUTH</p>
-      <p><strong>Niveau :</strong> Licence 3 — Réseaux et Télécommunications (Groupe 08)</p>
+      <p><strong>Filière :</strong> Licence 3 Réseaux et Télécommunications — Groupe 08</p>
       <p><strong>Année Académique :</strong> 2025 – 2026</p>
-      <p><strong>Objectif de ce document :</strong> Maîtriser de A à Z le fonctionnement du projet avant et pendant la réalisation pratique et la soutenance.</p>
     </div>
   </div>
 
   <div class="cover-footer">
-    Document préparatoire pédagogique — Smart Campus UPL · Groupe 08
+    <span>Document explicatif simple</span>
+    <span>Smart Campus UPL · Groupe 08</span>
   </div>
 </div>
 
-<!-- ==================== CHAPITRE 1 ==================== -->
-<h1>1. L'Histoire du Projet : Comprendre comme un enfant</h1>
-
+<!-- ==================== 1. L'HISTOIRE COMPLÈTE ==================== -->
+<h1>1. L'Histoire du Projet (Comme dans la vraie vie)</h1>
 <p>
-  Imagine que le campus universitaire est un <strong>grand immeuble moderne très animé</strong>, avec des salles de cours, des bureaux administratifs, des laboratoires et un hall d'accueil pour les visiteurs. Notre mission (Groupe 08) est de construire <strong>tout le système sans fil (Wi-Fi)</strong> de cet immeuble pour que chacun puisse se connecter partout, en sécurité, et même <strong>continuer son appel vidéo sans coupure en marchant d'un étage à l'autre</strong>.
+  Imaginez une grande université toute neuve. Avant d'ouvrir les portes aux étudiants, aux
+  professeurs et aux visiteurs, le directeur vous confie une mission simple à comprendre :
+  <strong>« Je veux que tout le monde ait du Wi-Fi partout dans le bâtiment, que les visiteurs
+  ne puissent pas fouiller dans les ordinateurs de l'école, et qu'un étudiant qui marche d'une
+  salle à l'autre ne perde jamais son appel vidéo. »</strong>
 </p>
 
-<div class="story-card">
-  <div class="story-card-title">L'image des 3 guichets d'accueil (Les 3 Points d'Accès Wi-Fi)</div>
+<div class="card">
+  <div class="card-title">Pourquoi on met 3 bornes Wi-Fi au lieu d'une seule ?</div>
   <p style="margin:0;">
-    Si tu mets une seule personne au rez-de-chaussée pour parler à tout l'immeuble, au 3e étage plus personne ne l'entend à cause des murs en béton. C'est pareil pour le Wi-Fi : on installe <strong>3 bornes Wi-Fi (AP-01, AP-02, AP-03)</strong> aux bons endroits. Elles couvrent tout le bâtiment sans laisser de « zones mortes ».
+    Une seule borne au milieu ne traverse pas tous les murs en béton. On installe donc
+    <strong>3 bornes (AP-01, AP-02, AP-03)</strong> : une à l'entrée/amphi, une au milieu pour
+    les salles de cours, et une vers l'administration. Pour qu'elles ne se crient pas dessus, on
+    donne à chacune un <strong>canal radio différent</strong> (1, 6, 11 en 2,4 GHz et 36, 52, 100 en 5 GHz).
   </p>
 </div>
 
-<div class="story-card">
-  <div class="story-card-title">Les autoroutes invisibles (Le Plan de Fréquences : 2,4 GHz / 5 GHz / 6 GHz)</div>
+<div class="card">
+  <div class="card-title">Pourquoi deux noms de Wi-Fi (SSID) ?</div>
   <p style="margin:0;">
-    Si les 3 bornes crient toutes sur la même fréquence radio, leurs voix se mélangent et créent des embouteillages (des interférences). On donne donc à chaque borne un <strong>canal différent qui ne chevauche pas celui du voisin</strong> (par exemple canaux 1, 6, 11 en 2,4 GHz et canaux 36, 52, 100 en 5 GHz). Résultat : aucune collision dans les airs !
+    Sur les 3 bornes, on affiche deux réseaux Wi-Fi :<br>
+    • <strong>UPL-Campus</strong> : réservé aux étudiants, professeurs et administratifs.<br>
+    • <strong>UPL-Invites</strong> : réservé aux visiteurs de passage. Ils ont Internet, mais une
+    barrière bloque tout accès vers les serveurs de l'école.
   </p>
 </div>
 
-<div class="story-card">
-  <div class="story-card-title">Deux portes d'entrée : la porte Badge et la porte Visiteur (Multi-SSID &amp; VLAN)</div>
+<div class="card">
+  <div class="card-title">Pourquoi un serveur RADIUS ?</div>
   <p style="margin:0;">
-    Sur nos bornes, on affiche deux noms de réseau Wi-Fi (SSID) :
-    <br>• <strong>UPL-Campus</strong> : la porte sécurisée pour les étudiants et les professeurs.
-    <br>• <strong>UPL-Invites</strong> : la porte pour les visiteurs de passage. Ils ont Internet dans le hall, mais une barrière invisible (<strong>VLAN 100 + Pare-feu</strong>) les empêche totalement d'approcher les ordinateurs des profs ou les serveurs de notes.
+    On ne veut pas d'un mot de passe unique écrit sur un papier (sinon tout le quartier se connecte).
+    Avec <strong>RADIUS</strong>, chaque étudiant utilise son propre compte. Quand il se connecte, la
+    borne demande à RADIUS : <em>« Est-ce un vrai étudiant ? Si oui, dans quel groupe (VLAN) je le mets ? »</em>
   </p>
 </div>
 
-<div class="story-card">
-  <div class="story-card-title">Le vigile et la centrale de sécurité (802.1X et FreeRADIUS)</div>
-  <p style="margin:0;">
-    Quand un étudiant (par exemple Tracy ou Ruth) se connecte à <code>UPL-Campus</code>, la borne Wi-Fi (le vigile <code>hostapd</code>) ne connaît pas tous les étudiants par cœur. Elle demande à la centrale de sécurité (le serveur <strong>FreeRADIUS</strong>) : <em>« Est-ce que cet étudiant existe ? Quel est son rôle ? »</em>.
-    FreeRADIUS vérifie l'identité et répond : <em>« Oui, c'est un étudiant ! Ouvre-lui le couloir n°30 (VLAN 30) »</em>. S'il se trompe de mot de passe, la porte reste fermée !
-  </p>
-</div>
-
-<div class="story-card">
-  <div class="story-card-title">Marcher sans jamais couper la connexion (La Mobilité 802.11k / v / r)</div>
-  <p style="margin:0;">
-    Quand l'étudiant marche du hall vers la bibliothèque en passant d'une borne à une autre :
-    <br>• <strong>802.11k</strong> : la borne actuelle lui donne la <em>carte des bornes voisines</em> pour qu'il ne perde pas de temps à chercher.
-    <br>• <strong>802.11v</strong> : la borne lui dit gentiment : <em>« Tu t'éloignes, va plutôt sur AP-02 qui est juste devant toi »</em>.
-    <br>• <strong>802.11r</strong> : au lieu de refaire tout le contrôle de sécurité à zéro, la nouvelle borne accepte son badge déjà validé en <strong>moins de 50 millisecondes</strong>. L'appel vidéo ne coupe pas !
-  </p>
-</div>
-
-<!-- ==================== CHAPITRE 2 ==================== -->
+<!-- ==================== 2. DANS QUEL SENS ÇA MARCHE ? ==================== -->
 <div class="page-break"></div>
-<h1>2. Dictionnaire des Termes Techniques</h1>
+<h1>2. Dans quel sens ça fonctionne ? (L'ordre exact de A à Z)</h1>
 <p>
-  Voici les termes exacts utilisés dans le cahier des charges et lors de la soutenance, avec à chaque fois une explication simple et la définition technique précise.
+  Quand Tracy sort son téléphone dans le couloir et clique sur <code>UPL-Campus</code>, voici
+  <strong>dans l'ordre exact</strong> ce qui se passe en moins d'une seconde :
 </p>
+
+<div class="step-box">
+  <span class="step-num">Étape 1</span><strong>Le téléphone parle à la borne Wi-Fi (G08 — hostapd)</strong><br>
+  Le téléphone envoie son identifiant (<code>etudiant.tracy@campus.test</code>) et son mot de passe
+  (ou certificat). La borne Wi-Fi bloque encore tout accès au réseau : elle met le téléphone en attente.
+</div>
+
+<div class="step-box">
+  <span class="step-num">Étape 2</span><strong>La borne demande au serveur RADIUS (G07 — FreeRADIUS)</strong><br>
+  La borne envoie une question chiffrée à <code>RADIUS-01</code> (et si <code>RADIUS-01</code> est en
+  panne, à <code>RADIUS-02</code>). RADIUS vérifie le compte et répond : <em>« Accepté ! C'est une
+  étudiante, mets-la dans le <strong>VLAN 30</strong>. »</em>
+</div>
+
+<div class="step-box">
+  <span class="step-num">Étape 3</span><strong>Le téléphone reçoit son adresse IP (G03 — DHCP)</strong><br>
+  Maintenant que Tracy est dans le couloir n°30 (VLAN 30), le serveur DHCP lui donne une adresse IP
+  d'étudiante (par exemple <code>10.10.32.45</code>) et l'adresse du serveur DNS.
+</div>
+
+<div class="step-box">
+  <span class="step-num">Étape 4</span><strong>Le pare-feu vérifie où elle va (G06 — Firewall &amp; G01 Routage)</strong><br>
+  Tracy ouvre <code>moodle.campus.test</code> (trouvé grâce au DNS du G04) : le pare-feu autorise
+  le VLAN 30 vers Moodle. Si un visiteur sur <code>UPL-Invites</code> (VLAN 100) essaie d'ouvrir
+  Moodle ou le serveur des notes, le pare-feu le bloque (<code>DROP</code>).
+</div>
+
+<div class="step-box">
+  <span class="step-num">Étape 5</span><strong>Tracy marche vers une autre salle (Mobilité 802.11k/v/r)</strong><br>
+  Son signal sur <code>AP-01</code> faiblit. Grâce à <code>11k</code> (elle connaît déjà <code>AP-02</code>),
+  <code>11v</code> (la borne lui conseille de changer) et <code>11r</code> (elle garde sa validation RADIUS),
+  elle passe sur <code>AP-02</code> en <strong>21 millisecondes</strong> sans aucune coupure !
+</div>
+
+<!-- ==================== 3. LES LOGICIELS : QUOI ET POURQUOI ==================== -->
+<div class="page-break"></div>
+<h1>3. Les Logiciels du Projet : Rôle et Pourquoi on les utilise</h1>
 
 <table>
   <thead>
     <tr>
-      <th style="width:22%;">Terme Technique</th>
-      <th style="width:36%;">Explication simple</th>
-      <th style="width:42%;">Définition technique (Soutenance)</th>
+      <th style="width:20%;">Logiciel</th>
+      <th style="width:35%;">Ce qu'il fait (simple)</th>
+      <th style="width:45%;">Pourquoi on l'a choisi dans ce projet</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>RSSI</strong> (dBm)</td>
-      <td>La « force de la voix » de la borne Wi-Fi reçue par ton téléphone. Plus c'est proche de 0 (ex: -50 dBm), plus c'est fort.</td>
-      <td><em>Received Signal Strength Indicator</em> : puissance du signal reçu. Seuil cible sur campus : &ge; -67 dBm pour la voix/vidéo.</td>
+      <td><strong>OpenWrt</strong></td>
+      <td>Le système d'exploitation installé dans les bornes Wi-Fi (comme Windows pour un PC).</td>
+      <td>Il permet de gérer facilement les VLANs, le pare-feu (bloquer les visiteurs) et le Wi-Fi sur de vrais routeurs.</td>
     </tr>
     <tr>
-      <td><strong>SNR</strong> (dB)</td>
-      <td>La différence entre la voix de la borne et le bruit ambiant de la salle.</td>
-      <td><em>Signal-to-Noise Ratio</em> : rapport signal sur bruit. Un SNR &ge; 25 dB garantit un débit élevé et stable.</td>
+      <td><strong>hostapd</strong></td>
+      <td>Le programme à l'intérieur d'OpenWrt qui crée les réseaux Wi-Fi <code>UPL-Campus</code> et <code>UPL-Invites</code>.</td>
+      <td>C'est lui qui gère la sécurité 802.1X, dialogue avec RADIUS et active la mobilité rapide 802.11k/v/r.</td>
     </tr>
     <tr>
-      <td><strong>SSID</strong></td>
-      <td>Le nom du réseau Wi-Fi que tu vois sur ton téléphone.</td>
-      <td><em>Service Set Identifier</em> : identifiant logique d'un réseau sans fil diffusé par les trames Beacon.</td>
+      <td><strong>FreeRADIUS</strong></td>
+      <td>Le serveur central qui vérifie les comptes et attribue le bon VLAN.</td>
+      <td>Standard mondial fiable, gratuit, qui évite de stocker les mots de passe dans les bornes Wi-Fi.</td>
     </tr>
     <tr>
-      <td><strong>VLAN (802.1Q)</strong></td>
-      <td>Des couloirs séparés et étanches qui passent dans le même câble réseau.</td>
-      <td><em>Virtual LAN</em> : segmentation logique de niveau 2 isolant les flux (ex: VLAN 30 Étudiants, VLAN 100 Invités).</td>
+      <td><strong>OpenSSL (PKI)</strong></td>
+      <td>L'outil qui fabrique les certificats numériques (cartes d'identité électroniques).</td>
+      <td>Permet de prouver au téléphone que le serveur RADIUS est authentique et d'identifier les étudiants par certificat.</td>
     </tr>
     <tr>
-      <td><strong>WPA2 / WPA3-Enterprise</strong></td>
-      <td>Le cadenas individuel : chaque étudiant a sa propre clé secrète, pas un mot de passe partagé par tout le monde.</td>
-      <td>Mode d'authentification d'entreprise basé sur IEEE 802.1X/EAP générant des clés de chiffrement uniques par session.</td>
+      <td><strong>Docker Compose</strong></td>
+      <td>Une « boîte virtuelle » prête à l'emploi pour lancer le labo.</td>
+      <td>Pour que le projet fonctionne exactement pareil sur n'importe quel PC (Windows ou Linux) sans tout réinstaller.</td>
     </tr>
     <tr>
-      <td><strong>802.1X</strong></td>
-      <td>Le protocole de contrôle à l'entrée avec 3 acteurs : le téléphone, la borne, et le serveur central.</td>
-      <td>Contrôle d'accès réseau basé sur les ports : <em>Supplicant</em> (client), <em>Authenticator</em> (AP/hostapd), <em>Authentication Server</em> (RADIUS).</td>
-    </tr>
-    <tr>
-      <td><strong>RADIUS</strong></td>
-      <td>Le serveur qui vérifie les mots de passe/certificats et décide quel VLAN attribuer.</td>
-      <td><em>Remote Authentication Dial-In User Service</em> (UDP 1812/1813) centralisant l'AAA (Authentication, Authorization, Accounting).</td>
-    </tr>
-    <tr>
-      <td><strong>EAP-TLS / PEAP</strong></td>
-      <td>Les deux méthodes de vérification : soit avec un certificat numérique (carte d'identité électronique), soit avec identifiant + mot de passe dans un tunnel chiffré.</td>
-      <td>Protocoles d'authentification extensibles : EAP-TLS (authentification mutuelle par certificats X.509) et PEAP-MSCHAPv2.</td>
-    </tr>
-    <tr>
-      <td><strong>802.11k / v / r</strong></td>
-      <td>Les 3 assistants de mobilité : carte des voisins (k), conseil de bascule (v), passage ultra-rapide (r).</td>
-      <td>Standards d'itinérance : 11k (Radio Resource Measurement), 11v (BSS Transition Management), 11r (Fast BSS Transition).</td>
+      <td><strong>pytest</strong></td>
+      <td>Un robot qui lance 12 vérifications automatiques en 4 secondes.</td>
+      <td>Prouve à coup sûr que les configs sont justes, qu'aucun secret n'est dans Git et que les visiteurs sont bien isolés.</td>
     </tr>
   </tbody>
 </table>
 
-<!-- ==================== CHAPITRE 3 ==================== -->
-<div class="page-break"></div>
-<h1>3. Configuration Logicielle : Quoi, Comment et Pourquoi ?</h1>
+<!-- ==================== 4. LES TERMES TECHNIQUES SIMPLES ==================== -->
+<h1>4. Les Termes Techniques Expliqués Simplement</h1>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">Mot technique</th>
+      <th style="width:76%;">Ce que ça veut dire en français simple</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>SSID</strong></td>
+      <td>Tout simplement le <strong>nom du réseau Wi-Fi</strong> que vous voyez sur votre téléphone (<code>UPL-Campus</code> ou <code>UPL-Invites</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>RSSI</strong> (en dBm)</td>
+      <td>La <strong>force du signal Wi-Fi</strong>. Ex : <code>-45 dBm</code> = très fort ; <code>-67 dBm</code> = limite minimum pour un appel vidéo propre ; <code>-85 dBm</code> = très faible.</td>
+    </tr>
+    <tr>
+      <td><strong>SNR</strong> (en dB)</td>
+      <td>La <strong>clarté du signal</strong> par rapport au bruit autour. Plus il est grand (ex : <code>40 dB</code>), plus Internet va vite.</td>
+    </tr>
+    <tr>
+      <td><strong>VLAN</strong></td>
+      <td>Un <strong>couloir virtuel séparé</strong>. Même si tout le monde passe par le même Wi-Fi ou le même câble, le VLAN 30 (Étudiants) et le VLAN 100 (Visiteurs) ne se mélangent jamais.</td>
+    </tr>
+    <tr>
+      <td><strong>802.1X / WPA3-Enterprise</strong></td>
+      <td>La méthode de connexion sécurisée où <strong>chaque personne a son propre compte</strong> (au lieu d'un seul mot de passe partagé).</td>
+    </tr>
+    <tr>
+      <td><strong>802.11k / v / r</strong></td>
+      <td>Les 3 aides au déplacement : <strong>k</strong> donne la carte des bornes voisines, <strong>v</strong> conseille de changer de borne, <strong>r</strong> fait le changement en moins de 50 ms sans couper l'appel.</td>
+    </tr>
+    <tr>
+      <td><strong>ap_isolate=1</strong> &amp; <strong>DROP</strong></td>
+      <td>Sur <code>UPL-Invites</code>, <code>ap_isolate=1</code> empêche deux visiteurs de voir leurs appareils, et <code>DROP</code> jette à la poubelle tout message d'un visiteur qui essaie d'entrer dans le réseau de l'école.</td>
+    </tr>
+  </tbody>
+</table>
 
-<h2>3.1 OpenWrt et <code>hostapd</code> (Le cerveau des Points d'Accès)</h2>
+<!-- ==================== 5. LE SENS DES LIAISONS ==================== -->
+<h1>5. Le Sens des Liaisons avec les Autres Groupes</h1>
 <p>
-  <strong>OpenWrt</strong> est un système d'exploitation Linux spécialisé pour les routeurs et points d'accès Wi-Fi. On le configure proprement via des fichiers <strong>UCI</strong> (<code>/etc/config/wireless</code>, <code>network</code>, <code>firewall</code>) qui pilotent le programme <strong><code>hostapd</code></strong> (<em>Host Access Point Daemon</em>), le logiciel qui crée réellement les réseaux Wi-Fi et gère la sécurité.
+  Dans le Smart Campus, chaque groupe a un rôle précis. Le schéma ci-dessous montre comment
+  notre <strong>Groupe 08</strong> est relié aux autres groupes et dans quel sens circule l'information :
 </p>
 
-<pre># Extrait clé de configuration hostapd (SSID UPL-Campus)
-ssid=UPL-Campus
-ieee8021x=1                      # Active le contrôle d'accès 802.1X
-wpa=2                            # WPA2/WPA3 Enterprise
-wpa_key_mgmt=WPA-EAP FT-EAP      # Authentification RADIUS + Fast Roaming (802.11r)
-auth_server_addr=10.10.56.41     # Adresse de RADIUS-01 (Groupe 07)
-dynamic_vlan=1                   # Permet à RADIUS d'assigner le VLAN (10, 20 ou 30)
-ieee80211k=1                     # Active 802.11k (liste des AP voisins)
-bss_transition=1                 # Active 802.11v (suggestion de bascule)
-mobility_domain=a1b2             # Même identifiant sur AP-01, AP-02, AP-03 pour 802.11r</pre>
+<div style="margin: 14px 0; text-align:center;">
+  <svg width="100%" height="190" viewBox="0 0 690 190" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="20" width="200" height="150" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="108" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">GROUPE 08 (Nous)</text>
+    <text x="108" y="75" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Capte le téléphone en Wi-Fi</text>
+    <text x="108" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Diffuse UPL-Campus &amp; Invités</text>
+    <text x="108" y="117" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Gère la mobilité 11k/v/r</text>
+    <text x="108" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" font-weight="bold" fill="#065f46">→ Envoie la demande à G07</text>
 
-<div class="why-box">
-  <div class="why-box-title">Pourquoi ces choix précis ?</div>
-  <p style="margin:0;">
-    • On utilise <code>dynamic_vlan=1</code> pour qu'un même SSID <code>UPL-Campus</code> envoie automatiquement un étudiant dans le <strong>VLAN 30</strong> et un enseignant dans le <strong>VLAN 20</strong> selon la réponse RADIUS.<br>
-    • Sur le second SSID <code>UPL-Invites</code>, on active <code>ap_isolate=1</code> (les visiteurs ne peuvent pas se voir entre eux) et on le fixe sur le <strong>VLAN 100</strong> bloqué vers les serveurs internes par le pare-feu.
-  </p>
-</div>
+    <line x1="208" y1="95" x2="242" y2="95" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="242,90 252,95 242,100" fill="#065f46"/>
 
-<h2>3.2 FreeRADIUS (Le serveur d'authentification)</h2>
-<p>
-  <strong>FreeRADIUS</strong> reçoit les demandes des bornes Wi-Fi (déclarées dans <code>clients.conf</code> avec un secret partagé stocké hors Git dans <code>.env</code>). Il vérifie l'identité de l'utilisateur et renvoie trois attributs standards indispensables :
-</p>
-<ul>
-  <li><code>Tunnel-Type = VLAN</code> (indique qu'on assigne un VLAN)</li>
-  <li><code>Tunnel-Medium-Type = IEEE-802</code> (standard réseau Ethernet/Wi-Fi)</li>
-  <li><code>Tunnel-Private-Group-Id = "30"</code> (le numéro exact du VLAN autorisé)</li>
-</ul>
+    <rect x="252" y="20" width="198" height="150" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+    <text x="351" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">G07, G03 &amp; G01</text>
+    <text x="351" y="75" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G07 (RADIUS) : vérifie le compte</text>
+    <text x="351" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G03 (DHCP) : donne l'IP</text>
+    <text x="351" y="117" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G01 (Cœur) : transporte le VLAN</text>
+    <text x="351" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" font-weight="bold" fill="#065f46">→ Envoie le trafic vers G06</text>
 
-<h2>3.3 Docker Compose &amp; Tests Automatisés (Pourquoi un labo portable ?)</h2>
-<div class="why-box">
-  <div class="why-box-title">Pourquoi utiliser Docker pour notre laboratoire de test ?</div>
-  <p style="margin:0;">
-    Tu dois pouvoir importer ce projet et le lancer à l'identique sur <strong>n'importe quel ordinateur (Windows ou Linux)</strong>. Grâce à <strong>Docker Compose</strong>, FreeRADIUS, la PKI (certificats générés automatiquement), la passerelle VLAN et l'outil de test <code>eapol_test</code> démarrent en une seule commande sans rien casser sur ta machine.<br><br>
-    <strong>Et pourquoi des tests unitaires et d'intégration ?</strong> Pour prouver automatiquement (et capturer en image) que :<br>
-    1) Un étudiant valide reçoit bien <code>Access-Accept</code> + <code>VLAN 30</code>.<br>
-    2) Un intrus ou mauvais mot de passe reçoit <code>Access-Reject</code>.<br>
-    3) Un visiteur sur <code>VLAN 100</code> peut sortir vers Internet mais est bloqué s'il essaie de joindre les serveurs internes (<code>10.10.56.x</code>).<br>
-    4) Si <code>RADIUS-01</code> tombe en panne, <code>RADIUS-02</code> prend le relais (continuité de service).
-  </p>
-</div>
+    <line x1="450" y1="95" x2="484" y2="95" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="484,90 494,95 484,100" fill="#065f46"/>
 
-<!-- ==================== CHAPITRE 4 ==================== -->
-<div class="page-break"></div>
-<h1>4. Place du Groupe 08 dans le Smart Campus UPL</h1>
-<p>
-  Dans le projet intégrateur, aucun groupe ne travaille seul. Voici le trajet exact d'un étudiant qui se connecte avec son téléphone et accède à ses cours sur Moodle :
-</p>
-
-<div style="margin: 18px 0; text-align:center;">
-  <svg width="100%" height="230" viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg">
-    <!-- Bloc 1 : Terminal + AP (G08) -->
-    <rect x="10" y="30" width="195" height="165" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="107" y="56" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">1. ACCÈS WI-FI (G08)</text>
-    <text x="107" y="82" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Client Étudiant (802.1X)</text>
-    <text x="107" y="102" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">↓</text>
-    <text x="107" y="122" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" font-weight="bold" fill="#065f46">AP OpenWrt + hostapd</text>
-    <text x="107" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#374151">UPL-Campus (802.11k/v/r)</text>
-    <text x="107" y="160" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#374151">UPL-Invites (VLAN 100 isolé)</text>
-
-    <!-- Flèche 1 -> 2 -->
-    <line x1="205" y1="112" x2="250" y2="112" stroke="#065f46" stroke-width="2"/>
-    <polygon points="250,107 260,112 250,117" fill="#065f46"/>
-
-    <!-- Bloc 2 : Contrôle & Réseau (G07, G03, G01) -->
-    <rect x="260" y="30" width="195" height="165" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
-    <text x="357" y="56" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">2. CONTRÔLE &amp; IP</text>
-    <text x="357" y="84" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G07 : RADIUS-01 / 02</text>
-    <text x="357" y="102" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Vérifie identité + VLAN 30)</text>
-    <text x="357" y="128" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G03 : DHCP-01 / 02</text>
-    <text x="357" y="146" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Donne IP 10.10.32.x)</text>
-    <text x="357" y="172" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G01 : Routage VLAN</text>
-
-    <!-- Flèche 2 -> 3 -->
-    <line x1="455" y1="112" x2="500" y2="112" stroke="#065f46" stroke-width="2"/>
-    <polygon points="500,107 510,112 500,117" fill="#065f46"/>
-
-    <!-- Bloc 3 : Sécurité & Services (G06, G04, G09) -->
-    <rect x="510" y="30" width="180" height="165" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="600" y="56" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">3. SERVICES CAMPUS</text>
-    <text x="600" y="84" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G06 : Pare-feu</text>
-    <text x="600" y="102" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Bloque VLAN 100 Invités)</text>
-    <text x="600" y="128" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G04 : DNS campus.test</text>
-    <text x="600" y="154" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">• G09 : Moodle / Web</text>
-    <text x="600" y="172" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">moodle.campus.test</text>
+    <rect x="494" y="20" width="188" height="150" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="588" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">G06, G04 &amp; G09</text>
+    <text x="588" y="75" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G06 : Pare-feu (trie les accès)</text>
+    <text x="588" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G04 : DNS (moodle.campus.test)</text>
+    <text x="588" y="117" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">G09 : Plateforme de cours Moodle</text>
+    <text x="588" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" font-weight="bold" fill="#065f46">✓ L'étudiant consulte ses cours</text>
   </svg>
-</div>
-
-<div class="why-box">
-  <div class="why-box-title">Résumé pour le Test de Réception</div>
-  <p style="margin:0;">
-    Si toutes ces briques communiquent ensemble, l'étudiant se connecte sur <code>UPL-Campus</code>, est validé par <code>RADIUS-01</code>, obtient une adresse IP du <code>VLAN 30</code>, résout <code>moodle.campus.test</code> et accède à ses cours — tandis qu'un visiteur sur <code>UPL-Invites</code> reste confiné dans le <code>VLAN 100</code>.
-  </p>
 </div>
 
 </body>
@@ -537,4 +492,4 @@ mobility_domain=a1b2             # Même identifiant sur AP-01, AP-02, AP-03 pou
 
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 weasyprint.HTML(string=HTML_CONTENT).write_pdf(str(OUTPUT_PDF))
-print(f"PDF généré avec succès : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
+print(f"Guide v2 généré : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
