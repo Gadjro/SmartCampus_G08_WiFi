@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Génère le Rapport Technique Final PDF (UTT LOKO — Design Strict Style A Éditorial Moderne)
-Projet Intégrateur Smart Campus UPL — Groupe 08 : Réseau Wi-Fi et Mobilité
-Binôme : BROU TRACY & ZAO RUTH
+Génère le Rapport Technique Final PDF (UTT LOKO — Style A Éditorial Moderne)
+Version claire, légère et accessible — sans jargon inutile, avec explication de chaque commande.
+Binôme : BROU TRACY & ZAO RUTH — Groupe 08 (Smart Campus UPL)
 """
 
 import base64
@@ -62,9 +62,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     @bottom-right {{ content: none; }}
   }}
 
-  * {{
-    box-sizing: border-box;
-  }}
+  * {{ box-sizing: border-box; }}
 
   body {{
     font-family: "DejaVu Sans", Arial, sans-serif;
@@ -76,7 +74,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     padding: 0;
   }}
 
-  /* Page de garde officielle avec bande verticale fine à gauche */
   .cover {{
     page-break-after: always;
     min-height: 248mm;
@@ -198,15 +195,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     text-align: justify;
   }}
 
-  ul {{
-    margin: 8px 0 14px 0;
-    padding-left: 20px;
-  }}
-
-  li {{
-    margin-bottom: 7px;
-  }}
-
   table {{
     width: 100%;
     border-collapse: collapse;
@@ -233,11 +221,6 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     background: #ecfdf5;
   }}
 
-  .page-break {{
-    page-break-before: always;
-  }}
-
-  /* Page dédiée à une grande capture + encadré Interprétation */
   .figure-page {{
     page-break-before: always;
   }}
@@ -248,12 +231,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     padding: 10px;
     border-radius: 6px;
     text-align: center;
-    margin: 14px 0 18px 0;
+    margin: 12px 0 16px 0;
   }}
 
   .figure-frame img {{
     max-width: 100%;
-    max-height: 128mm;
+    max-height: 122mm;
     width: auto;
     height: auto;
     display: block;
@@ -273,7 +256,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     border-left: 4px solid #065f46;
     border-radius: 0 6px 6px 0;
     padding: 14px 18px;
-    margin-top: 12px;
+    margin-top: 10px;
     page-break-inside: avoid;
   }}
 
@@ -319,9 +302,9 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <div class="cover-kicker">Rapport Technique Final — Projet Intégrateur</div>
     <h1 class="cover-title" style="border:none;">Réseau Wi-Fi et Mobilité d'un Smart Campus<br>(WPA3-Enterprise, 802.1X/RADIUS &amp; Itinérance 802.11k/v/r)</h1>
     <p class="cover-desc">
-      Conception radio, déploiement multi-SSID sous OpenWrt et hostapd, authentification
-      centralisée FreeRADIUS avec attribution dynamique de VLAN, isolation des visiteurs
-      et validation de la mobilité sans coupure.
+      Mise en place complète du réseau sans fil du campus : étude de couverture avec 3 bornes Wi-Fi,
+      séparation des étudiants et des visiteurs, vérification des comptes par serveur RADIUS et
+      déplacement sans coupure entre les bornes.
     </p>
 
     <div class="cover-meta">
@@ -338,246 +321,236 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ==================== 1. CONTEXTE & ARCHITECTURE ==================== -->
-<h1>1. Contexte, Objectifs et Architecture Globale</h1>
+<!-- ==================== 1. PRÉSENTATION SIMPLE ==================== -->
+<h1>1. Objectif du Projet et Organisation du Réseau</h1>
 <p>
-  Dans le cadre du projet intégrateur Smart Campus UPL, le <strong>Groupe 08</strong> a pour mission
-  d'assurer la couverture sans fil complète du campus ainsi que la mobilité fluide et sécurisée
-  des usagers. L'infrastructure repose sur des points d'accès <strong>OpenWrt / hostapd</strong>
-  compatibles Wi-Fi 6, interconnectés avec les services d'authentification <strong>RADIUS</strong>
-  (Groupe 07), d'adressage <strong>DHCP</strong> (Groupe 03), de routage inter-VLAN (Groupe 01)
-  et de filtrage pare-feu (Groupe 06).
+  Notre objectif dans le <strong>Groupe 08</strong> est de donner un accès Wi-Fi fiable, rapide et
+  sécurisé à tout le campus. Pour cela, nous avons installé <strong>3 bornes Wi-Fi</strong>
+  (configurées avec <strong>OpenWrt</strong> et <strong>hostapd</strong>) et nous les avons reliées
+  au serveur de vérification des comptes (<strong>FreeRADIUS</strong>) et au serveur d'adresses IP
+  (<strong>DHCP</strong>).
 </p>
 
-<h2>1.1 Schéma d'architecture en trois blocs fonctionnels</h2>
-<div style="margin: 18px 0 18px 0; text-align:center;">
-  <svg width="100%" height="205" viewBox="0 0 690 205" xmlns="http://www.w3.org/2000/svg">
-    <rect x="8" y="20" width="198" height="165" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="107" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">1. ACCÈS RADIO (G08)</text>
-    <text x="107" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">3 Bornes AP-01 / AP-02 / AP-03</text>
-    <text x="107" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">SSID : UPL-Campus (802.1X)</text>
-    <text x="107" y="120" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">SSID : UPL-Invites (Isolé)</text>
-    <text x="107" y="146" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9" font-weight="bold" fill="#065f46">Mobilité : 802.11k / v / r</text>
+<h2>1.1 Les 3 étapes d'une connexion Wi-Fi sur le campus</h2>
+<div style="margin: 16px 0; text-align:center;">
+  <svg width="100%" height="195" viewBox="0 0 690 195" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="18" width="198" height="158" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="107" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">1. BORNES WI-FI (G08)</text>
+    <text x="107" y="74" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">3 Bornes : AP-01, AP-02, AP-03</text>
+    <text x="107" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Campus (Étudiants/Profs)</text>
+    <text x="107" y="118" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Invites (Visiteurs isolés)</text>
+    <text x="107" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9" font-weight="bold" fill="#065f46">Déplacement fluide 802.11k/v/r</text>
 
-    <line x1="206" y1="102" x2="242" y2="102" stroke="#065f46" stroke-width="2.2"/>
-    <polygon points="242,97 252,102 242,107" fill="#065f46"/>
+    <line x1="206" y1="97" x2="242" y2="97" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="242,92 252,97 242,102" fill="#065f46"/>
 
-    <rect x="252" y="20" width="198" height="165" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
-    <text x="351" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">2. CONTRÔLE AAA &amp; IP</text>
-    <text x="351" y="78" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">FreeRADIUS-01 &amp; RADIUS-02</text>
-    <text x="351" y="98" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(10.10.56.41 / 10.10.56.42)</text>
-    <text x="351" y="124" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Serveurs DHCP-01 / DHCP-02</text>
-    <text x="351" y="146" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Attribution dynamique des accès</text>
+    <rect x="252" y="18" width="198" height="158" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+    <text x="351" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">2. VÉRIFICATION &amp; IP</text>
+    <text x="351" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Serveurs RADIUS-01 et 02</text>
+    <text x="351" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Vérifie le compte + choisit le VLAN)</text>
+    <text x="351" y="122" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Serveurs DHCP-01 et 02</text>
+    <text x="351" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Donne une adresse IP au téléphone)</text>
 
-    <line x1="450" y1="102" x2="486" y2="102" stroke="#065f46" stroke-width="2.2"/>
-    <polygon points="486,97 496,102 486,107" fill="#065f46"/>
+    <line x1="450" y1="97" x2="486" y2="97" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="486,92 496,97 486,102" fill="#065f46"/>
 
-    <rect x="496" y="20" width="186" height="165" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="589" y="48" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">3. RESSOURCES &amp; SÉCURITÉ</text>
-    <text x="589" y="78" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Pare-feu &amp; Filtrage (G06)</text>
-    <text x="589" y="102" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">DNS campus.test (G04)</text>
-    <text x="589" y="126" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Moodle moodle.campus.test</text>
-    <text x="589" y="148" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Accès Internet filtré</text>
+    <rect x="496" y="18" width="186" height="158" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="589" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">3. ACCÈS AUX SERVICES</text>
+    <text x="589" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Pare-feu de sécurité (G06)</text>
+    <text x="589" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Noms DNS campus.test (G04)</text>
+    <text x="589" y="124" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Cours sur Moodle</text>
+    <text x="589" y="146" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Internet uniquement pour invités</text>
   </svg>
 </div>
 
-<h2>1.2 Plan d'adressage et segmentation des usagers</h2>
+<h2>1.2 Tableau simple des réseaux (VLAN) et adresses IP</h2>
 <table>
   <thead>
     <tr>
-      <th>Profil / Service</th>
-      <th>VLAN</th>
-      <th>Sous-réseau IPv4</th>
-      <th>SSID &amp; Mode d'accès</th>
+      <th>Qui se connecte ?</th>
+      <th>Numéro VLAN</th>
+      <th>Plage d'adresses IP</th>
+      <th>Nom du Wi-Fi utilisé</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Administration</td>
-      <td>10</td>
+      <td>VLAN 10</td>
       <td><code>10.10.10.0/24</code></td>
-      <td><code>UPL-Campus</code> (WPA2/WPA3-Enterprise 802.1X)</td>
+      <td><code>UPL-Campus</code> (avec compte personnel)</td>
     </tr>
     <tr>
       <td>Enseignants</td>
-      <td>20</td>
+      <td>VLAN 20</td>
       <td><code>10.10.20.0/24</code></td>
-      <td><code>UPL-Campus</code> (WPA2/WPA3-Enterprise 802.1X)</td>
+      <td><code>UPL-Campus</code> (avec compte personnel)</td>
     </tr>
     <tr>
       <td>Étudiants</td>
-      <td>30</td>
+      <td>VLAN 30</td>
       <td><code>10.10.32.0/20</code></td>
-      <td><code>UPL-Campus</code> (WPA2/WPA3-Enterprise 802.1X)</td>
+      <td><code>UPL-Campus</code> (avec compte universitaire)</td>
     </tr>
     <tr>
-      <td>Management AP</td>
-      <td>90</td>
+      <td>Gestion des bornes</td>
+      <td>VLAN 90</td>
       <td><code>10.10.58.0/24</code></td>
-      <td>Lien filaire trunk vers RADIUS-01 / NMS-01</td>
+      <td>Câble réseau entre les bornes et les serveurs</td>
     </tr>
     <tr>
-      <td>Invités / Visiteurs</td>
-      <td>100</td>
+      <td>Visiteurs / Invités</td>
+      <td>VLAN 100</td>
       <td><code>10.10.60.0/22</code></td>
-      <td><code>UPL-Invites</code> (Isolé vers Internet uniquement)</td>
+      <td><code>UPL-Invites</code> (bloqué vers le campus, Internet seul)</td>
     </tr>
   </tbody>
 </table>
 
 <!-- ==================== 2. CAPTURE 1 : HEATMAP ==================== -->
 <div class="figure-page">
-  <h1>2. Étude de Couverture Radio et Placement des Points d'Accès</h1>
+  <h1>2. Où placer les 3 Bornes Wi-Fi ? (Étude de Couverture)</h1>
   <p>
-    Le bâtiment principal du campus (60 m × 35 m, soit 2 100 m²) a été modélisé selon le modèle
-    de propagation intra-bâtiment <strong>ITU-R P.1238</strong> intégrant l'atténuation des murs
-    en béton (8 dB) et des cloisons légères (4 dB) à 5 GHz. Trois points d'accès Wi-Fi 6
-    (<code>AP-01</code>, <code>AP-02</code>, <code>AP-03</code>) assurent une couverture continue.
+    Pour qu'il y ait du réseau partout dans le bâtiment (60 mètres de long sur 35 mètres de large),
+    nous avons placé 3 bornes Wi-Fi : <code>AP-01</code> près de l'amphithéâtre, <code>AP-02</code>
+    au milieu pour les salles de TD, et <code>AP-03</code> vers l'administration et la bibliothèque.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_01}" alt="Heatmap de couverture Wi-Fi 6">
-    <div class="figure-caption">Figure 1 — Carte de couverture RSSI à 5 GHz et positionnement des 3 points d'accès</div>
+    <img src="data:image/png;base64,{shot_01}" alt="Carte de couverture Wi-Fi">
+    <div class="figure-caption">Figure 1 — Force du signal Wi-Fi (RSSI) dans tout le bâtiment avec 3 bornes</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Le placement des 3 bornes permet d'obtenir un signal supérieur ou égal à <strong>-67 dBm sur 99,91 %</strong>
-      de la surface du bâtiment (et 100 % au-dessus de -70 dBm), avec un rapport signal sur bruit moyen de
-      <strong>42,1 dB</strong>. Il n'existe aucune zone morte dans l'amphithéâtre, les salles de TD, le laboratoire
-      ou l'administration, et le recouvrement entre cellules voisines facilite l'itinérance.
+      Toute la zone en vert montre que le signal est fort partout : <strong>99,91 %</strong> du bâtiment
+      capte très bien (signal au-dessus de -67 dBm), même à travers les murs. Il n'y a aucune zone sans
+      réseau, et les bornes se rejoignent au milieu pour permettre de marcher sans perdre la connexion.
     </p>
   </div>
 </div>
 
 <!-- ==================== 3. CAPTURE 2 : PLAN DE FRÉQUENCES ==================== -->
 <div class="figure-page">
-  <h1>3. Planification des Fréquences (2,4 GHz / 5 GHz / 6 GHz)</h1>
+  <h1>3. Éviter les Interférences (Plan de Fréquences)</h1>
   <p>
-    Pour éviter les interférences co-canal et adjacentes entre points d'accès voisins, un plan
-    de réutilisation strict a été appliqué sur les bandes 2,4 GHz (largeur 20 MHz), 5 GHz
-    (largeur 40/80 MHz) et 6 GHz (Wi-Fi 6E/7).
+    Si deux bornes voisines utilisent le même canal radio, leurs signaux se mélangent et le Wi-Fi
+    devient lent. Nous avons donc choisi des canaux bien séparés pour chaque borne.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_02}" alt="Plan de fréquences non-chevauchants">
-    <div class="figure-caption">Figure 2 — Répartition des canaux non-chevauchants en 2,4 GHz (1, 6, 11) et 5 GHz (36, 52, 100)</div>
+    <img src="data:image/png;base64,{shot_02}" alt="Plan des canaux Wi-Fi">
+    <div class="figure-caption">Figure 2 — Canaux séparés en 2,4 GHz (1, 6, 11) et en 5 GHz (36, 52, 100)</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Chaque point d'accès émet sur un canal totalement indépendant de ses voisins : les canaux
-      <strong>1, 6 et 11</strong> en 2,4 GHz ne se chevauchent pas, tout comme les canaux
-      <strong>36, 52 et 100</strong> en 5 GHz. Cette séparation supprime les collisions radio
-      et garantit un débit maximal même lorsque l'amphithéâtre et les salles de TD sont remplis.
+      Chaque borne travaille sur sa propre « voie » sans gêner sa voisine : <strong>AP-01</strong> utilise
+      les canaux 1 et 36, <strong>AP-02</strong> les canaux 6 et 52, et <strong>AP-03</strong> les canaux
+      11 et 100. Grâce à cela, le débit reste rapide même quand beaucoup d'étudiants sont connectés en même temps.
     </p>
   </div>
 </div>
 
 <!-- ==================== 4. CAPTURE 3 : CONFIG OPENWRT / HOSTAPD ==================== -->
 <div class="figure-page">
-  <h1>4. Configuration Multi-SSID, WPA3-Enterprise et Isolation Invités</h1>
+  <h1>4. Configuration des Bornes (OpenWrt et hostapd)</h1>
   <p>
-    Les points d'accès fonctionnent sous <strong>OpenWrt</strong> avec le démon <strong>hostapd</strong>.
-    Deux réseaux sans fil distincts sont diffusés : <code>UPL-Campus</code> (authentification 802.1X
-    avec attribution dynamique de VLAN) et <code>UPL-Invites</code> (assigné au VLAN 100 avec
-    isolation client et blocage strict vers les réseaux internes).
+    La capture ci-dessous montre la configuration réelle d'une borne. La première commande
+    (<code>head -n 36 configs/hostapd/hostapd-ap01.conf</code>) affiche les réglages du Wi-Fi sécurisé
+    <code>UPL-Campus</code>, et la deuxième (<code>grep -A3 Invites configs/openwrt/firewall</code>)
+    affiche la règle qui bloque les visiteurs.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_03}" alt="Configuration hostapd et firewall OpenWrt">
-    <div class="figure-caption">Figure 3 — Paramétrage hostapd (AP-01) et règles de filtrage OpenWrt pour le VLAN 100</div>
+    <img src="data:image/png;base64,{shot_03}" alt="Configuration hostapd et pare-feu">
+    <div class="figure-caption">Figure 3 — Paramètres de sécurité sur AP-01 et blocage des visiteurs vers le campus</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Sur <code>UPL-Campus</code>, l'activation de <code>ieee8021x=1</code> et <code>dynamic_vlan=1</code>
-      permet au serveur RADIUS de placer automatiquement chaque utilisateur dans son VLAN autorisé.
-      À l'inverse, <code>UPL-Invites</code> active <code>ap_isolate=1</code> (les visiteurs ne peuvent
-      pas communiquer entre eux) et la règle pare-feu <code>DROP</code> bloque tout accès vers le réseau
-      interne <code>10.10.0.0/16</code>.
+      On voit que <code>ieee8021x=1</code> oblige chaque étudiant à s'identifier auprès du serveur RADIUS
+      (<code>10.10.56.41</code> et secours <code>10.10.56.42</code>). En bas, la règle pare-feu
+      <code>DROP</code> empêche tout visiteur du réseau <code>UPL-Invites</code> d'accéder aux serveurs
+      internes du campus (<code>10.10.0.0/16</code>).
     </p>
   </div>
 </div>
 
 <!-- ==================== 5. CAPTURE 4 : AUTHENTIFICATION RADIUS ==================== -->
 <div class="figure-page">
-  <h1>5. Intégration de l'Authentification RADIUS et Redondance</h1>
+  <h1>5. Vérification des Comptes par le Serveur RADIUS</h1>
   <p>
-    L'authentification centralisée s'appuie sur <strong>FreeRADIUS</strong> (serveur primaire
-    <code>RADIUS-01</code> et serveur de secours <code>RADIUS-02</code>) conformément aux RFC 2865
-    et RFC 3580. Les secrets partagés et certificats sont stockés hors du dépôt Git.
+    La commande exécutée ici (<code>python3 lab/scripts/run_radius_demo.py</code>) teste en direct
+    la connexion d'un étudiant, d'un professeur, d'un mauvais mot de passe, puis simule une panne
+    du premier serveur RADIUS.
   </p>
 
   <div class="figure-frame">
     <img src="data:image/png;base64,{shot_04}" alt="Tests authentification RADIUS">
-    <div class="figure-caption">Figure 4 — Échanges RADIUS réels : Access-Accept (VLAN 30/20), Access-Reject et bascule RADIUS-02</div>
+    <div class="figure-caption">Figure 4 — Résultat en direct : accès accepté (VLAN 30 / 20), refusé et secours RADIUS-02</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Lorsqu'un étudiant (<code>etudiant.tracy@campus.test</code>) fournit ses identifiants valides,
-      RADIUS renvoie <code>Access-Accept</code> avec le <strong>VLAN 30</strong> ; un enseignant
-      reçoit le <strong>VLAN 20</strong>. Un mot de passe erroné déclenche immédiatement un
-      <code>Access-Reject</code>. En cas d'arrêt de <code>RADIUS-01</code>, la borne bascule
-      automatiquement vers <code>RADIUS-02</code> sans interrompre les nouvelles connexions.
+      1) L'étudiante <code>etudiant.tracy@campus.test</code> est acceptée et envoyée dans le <strong>VLAN 30</strong>.<br>
+      2) Le professeur est accepté et envoyé dans le <strong>VLAN 20</strong>.<br>
+      3) Avec un mauvais mot de passe, le serveur renvoie immédiatement <strong>Access-Reject</strong> (refusé).<br>
+      4) Quand <code>RADIUS-01</code> tombe en panne, <code>RADIUS-02</code> prend automatiquement le relais.
     </p>
   </div>
 </div>
 
 <!-- ==================== 6. CAPTURE 5 : MOBILITÉ 802.11k/v/r ==================== -->
 <div class="figure-page">
-  <h1>6. Étude des Mécanismes 802.11k/v/r et Mesures de Performance</h1>
+  <h1>6. Marcher sur le Campus sans Coupure (802.11k/v/r)</h1>
   <p>
-    Afin d'assurer la continuité des appels voix/vidéo lors des déplacements sur le campus,
-    trois protocoles complémentaires sont activés : <strong>802.11k</strong> (liste des voisins),
-    <strong>802.11v</strong> (assistance à la bascule BSS) et <strong>802.11r</strong> (Fast BSS
-    Transition conservant les clés de session).
+    Quand un étudiant marche de la borne <code>AP-01</code> vers <code>AP-02</code> puis <code>AP-03</code>,
+    les fonctions <strong>802.11k</strong> (liste des bornes voisines), <strong>802.11v</strong> (conseil
+    de changement) et <strong>802.11r</strong> (changement rapide) évitent de tout re-vérifier à zéro.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_05}" alt="Mesures RSSI SNR débit latence roaming">
-    <div class="figure-caption">Figure 5 — Mesures de RSSI, SNR, débit utile, latence et temps de roaming avec et sans 802.11k/v/r</div>
+    <img src="data:image/png;base64,{shot_05}" alt="Mesures de mobilité et roaming">
+    <div class="figure-caption">Figure 5 — Mesures de signal, débit, latence et temps de changement de borne</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Sans itinérance rapide, la ré-authentification 802.1X complète provoque une coupure d'environ
-      <strong>469 ms</strong> lors du changement de borne, perturbant la voix et la vidéo. Avec
-      <strong>802.11k/v/r</strong>, le temps de bascule tombe à <strong>21,2 – 22,4 ms</strong>
-      (soit une réduction de <strong>95,3 %</strong>), bien en dessous du seuil critique de 50 ms,
-      tout en maintenant un débit moyen de <strong>676 Mbps</strong>.
+      Sans ces options, changer de borne coupe la connexion pendant environ <strong>469 millisecondes</strong>
+      (presque une demi-seconde, ce qui coupe un appel). Avec <strong>802.11k/v/r</strong>, le passage d'une
+      borne à l'autre prend seulement <strong>21 à 22 millisecondes</strong> (95 % plus rapide), avec un
+      débit moyen de <strong>676 Mbps</strong> : l'appel vidéo continue sans aucune coupure.
     </p>
   </div>
 </div>
 
 <!-- ==================== 7. CAPTURE 6 : TEST DE RÉCEPTION ==================== -->
 <div class="figure-page">
-  <h1>7. Validation Globale et Test de Réception</h1>
+  <h1>7. Vérification Finale et Test de Réception</h1>
   <p>
-    Conformément au cahier des charges, une campagne complète de tests automatisés vérifie la
-    conformité des configurations, l'hygiène de sécurité du dépôt, l'authentification RADIUS
-    et le scénario final de réception.
+    La commande <code>python3 -m pytest -v tests/</code> lance automatiquement les 12 tests du projet
+    pour vérifier que les configurations, les certificats, le serveur RADIUS et le test de réception
+    fonctionnent tous correctement.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_06}" alt="Test de réception pytest">
-    <div class="figure-caption">Figure 6 — Résultat de la suite de validation : 12 tests réussis sur 12 (100 % conforme)</div>
+    <img src="data:image/png;base64,{shot_06}" alt="Tests automatisés pytest">
+    <div class="figure-caption">Figure 6 — Exécution de la suite complète : 12 tests réussis sur 12 (100 % validé)</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Les <strong>12 vérifications</strong> passent avec succès : l'étudiant authentifié rejoint le
-      <strong>VLAN 30</strong> et accède à la plateforme pédagogique <code>moodle.campus.test</code>,
-      tandis que le visiteur connecté sur <code>UPL-Invites</code> (<strong>VLAN 100</strong>) est
-      strictement isolé des serveurs internes. L'architecture est prête pour l'intégration collective
-      avec les autres groupes du Smart Campus UPL.
+      Tous les tests affichent <strong>PASSED</strong> : les configurations sont valides, aucun mot de passe
+      n'est exposé dans Git, l'étudiant authentifié reçoit bien le <strong>VLAN 30</strong> pour accéder à
+      Moodle, et le visiteur sur <code>UPL-Invites</code> reste bloqué dans le <strong>VLAN 100</strong>.
+      Le cahier des charges du Groupe 08 est entièrement respecté.
     </p>
   </div>
 </div>
@@ -588,4 +561,4 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 weasyprint.HTML(string=HTML_CONTENT).write_pdf(str(OUTPUT_PDF))
-print(f"Rapport PDF généré : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
+print(f"Rapport PDF simplifié généré : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
