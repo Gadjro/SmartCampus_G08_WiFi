@@ -1,0 +1,48 @@
+services:
+  radius-01:
+    build:
+      context: ./freeradius
+    container_name: upl-radius-01
+    env_file:
+      - ../.env
+    ports:
+      - "1812:1812/udp"
+      - "1813:1813/udp"
+    volumes:
+      - ./certs:/etc/raddb/certs/upl:ro
+    networks:
+      upl_campus_net:
+        ipv4_address: 172.28.56.41
+    restart: unless-stopped
+
+  radius-02:
+    build:
+      context: ./freeradius
+    container_name: upl-radius-02
+    env_file:
+      - ../.env
+    ports:
+      - "1814:1812/udp"
+      - "1815:1813/udp"
+    volumes:
+      - ./certs:/etc/raddb/certs/upl:ro
+    networks:
+      upl_campus_net:
+        ipv4_address: 172.28.56.42
+    restart: unless-stopped
+
+  moodle-mock:
+    image: alpine:3.20
+    container_name: upl-moodle-lms01
+    command: ["sh", "-c", "while true; do printf 'HTTP/1.1 200 OK\\r\\nContent-Type: text/plain\\r\\n\\r\\nSmart Campus UPL - Moodle LMS-01 OK (VLAN 70)\\n' | nc -l -p 80 -q 1; done"]
+    networks:
+      upl_campus_net:
+        ipv4_address: 172.28.56.51
+    restart: unless-stopped
+
+networks:
+  upl_campus_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16

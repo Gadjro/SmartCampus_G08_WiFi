@@ -1,0 +1,28 @@
+# ==============================================================================
+# FreeRADIUS authorize (users) — Attribution dynamique de VLAN (RFC 3580)
+# Smart Campus UPL — Groupe 08
+# ==============================================================================
+
+etudiant.tracy@campus.test Cleartext-Password := "${STUDENT_TEST_PASSWORD}"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "30",
+	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 30 - Etudiants)"
+
+etudiant.ruth@campus.test Cleartext-Password := "${STUDENT_TEST_PASSWORD}"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "30",
+	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 30 - Etudiants)"
+
+prof.reseaux@campus.test Cleartext-Password := "${TEACHER_TEST_PASSWORD}"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "20",
+	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 20 - Enseignants)"
+
+admin.upl@campus.test Cleartext-Password := "${ADMIN_TEST_PASSWORD}"
+	Tunnel-Type = VLAN,
+	Tunnel-Medium-Type = IEEE-802,
+	Tunnel-Private-Group-Id = "10",
+	Reply-Message = "Bienvenue sur UPL-Campus (VLAN 10 - Administration)"

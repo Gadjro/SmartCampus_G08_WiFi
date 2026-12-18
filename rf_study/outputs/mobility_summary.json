@@ -1,0 +1,30 @@
+{
+  "min_active_rssi_dbm": -54.71,
+  "mean_active_rssi_dbm": -38.76,
+  "mean_snr_db": 56.24,
+  "mean_throughput_mbps": 676.1,
+  "max_throughput_mbps": 680.0,
+  "roam_events": [
+    {
+      "time_s": 13.9,
+      "x_m": 20.7,
+      "from": "AP-01",
+      "to": "AP-02"
+    },
+    {
+      "time_s": 30.1,
+      "x_m": 40.1,
+      "from": "AP-02",
+      "to": "AP-03"
+    }
+  ],
+  "roam_time_legacy_ms": [
+    468.9,
+    468.5
+  ],
+  "roam_time_80211kvr_ms": [
+    21.2,
+    22.4
+  ],
+  "gain_pct": 95.3
+}

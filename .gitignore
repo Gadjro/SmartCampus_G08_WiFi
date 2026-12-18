@@ -1,0 +1,29 @@
+# Secrets et variables d'environnement (NE JAMAIS COMMITER)
+.env
+.env.local
+*.env
+
+# Clés privées et certificats générés localement
+lab/certs/
+*.key
+*.pem
+*.crt
+*.p12
+*.csr
+*.srl
+
+# Python & Tests
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Docker & Runtime
+lab/freeradius/logs/
+*.log
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db

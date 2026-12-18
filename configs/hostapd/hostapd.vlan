@@ -1,0 +1,7 @@
+# Mapping dynamique des VLANs retournés par FreeRADIUS (Tunnel-Private-Group-Id)
+10	wlan0.10
+20	wlan0.20
+30	wlan0.30
+60	wlan0.60
+100	wlan0.100
+*	wlan0.#

@@ -1,0 +1,80 @@
+# ==============================================================================
+# OpenWrt /etc/config/network — Point d'Accès Smart Campus UPL (Groupe 08)
+# Référentiel VLAN conforme au cahier des charges UPL
+# ==============================================================================
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	option ipaddr '127.0.0.1'
+	option netmask '255.0.0.0'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+
+# VLAN 90 — Management AP (10.10.58.0/24)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '90'
+	list ports 'eth0:t'
+
+config interface 'mgmt'
+	option device 'br-lan.90'
+	option proto 'static'
+	option ipaddr '10.10.58.11'
+	option netmask '255.255.255.0'
+	option gateway '10.10.58.1'
+	list dns '10.10.56.21'
+	list dns '10.10.56.22'
+
+# VLAN 10 — Administration (10.10.10.0/24)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '10'
+	list ports 'eth0:t'
+
+config interface 'vlan10_admin'
+	option device 'br-lan.10'
+	option proto 'none'
+
+# VLAN 20 — Enseignants (10.10.20.0/24)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '20'
+	list ports 'eth0:t'
+
+config interface 'vlan20_enseignants'
+	option device 'br-lan.20'
+	option proto 'none'
+
+# VLAN 30 — Étudiants (10.10.32.0/20)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '30'
+	list ports 'eth0:t'
+
+config interface 'vlan30_etudiants'
+	option device 'br-lan.30'
+	option proto 'none'
+
+# VLAN 60 — IoT (10.10.54.0/23)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '60'
+	list ports 'eth0:t'
+
+config interface 'vlan60_iot'
+	option device 'br-lan.60'
+	option proto 'none'
+
+# VLAN 100 — Invités isolés (10.10.60.0/22)
+config bridge-vlan
+	option device 'br-lan'
+	option vlan '100'
+	list ports 'eth0:t'
+
+config interface 'vlan100_invites'
+	option device 'br-lan.100'
+	option proto 'none'

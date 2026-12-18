@@ -1,0 +1,43 @@
+{
+  "building_m": [
+    60.0,
+    35.0
+  ],
+  "aps": [
+    {
+      "id": "AP-01",
+      "zone": "Hall & Amphithéâtre",
+      "x": 11.0,
+      "y": 17.5,
+      "tx_dbm": 20.0,
+      "ch_24": 1,
+      "ch_5": 36,
+      "ch_6": 1
+    },
+    {
+      "id": "AP-02",
+      "zone": "Salles TD & Labo R&T",
+      "x": 31.0,
+      "y": 18.0,
+      "tx_dbm": 20.0,
+      "ch_24": 6,
+      "ch_5": 52,
+      "ch_6": 37
+    },
+    {
+      "id": "AP-03",
+      "zone": "Admin & Bibliothèque",
+      "x": 49.5,
+      "y": 17.5,
+      "tx_dbm": 20.0,
+      "ch_24": 11,
+      "ch_5": 100,
+      "ch_6": 73
+    }
+  ],
+  "coverage_ge_minus_67dbm_pct": 99.91,
+  "coverage_ge_minus_70dbm_pct": 100.0,
+  "mean_snr_db": 42.13,
+  "min_rssi_dbm": -68.07,
+  "max_rssi_dbm": -22.4
+}

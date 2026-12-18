@@ -1,0 +1,62 @@
+# ==============================================================================
+# OpenWrt /etc/config/wireless — AP-02 (Salles TD & Labo R&T)
+# Smart Campus UPL — Groupe 08
+# Canaux : 2,4 GHz = 6 | 5 GHz = 52 (HE80) | Mobilité : 802.11k/v/r
+# NOTE : Remplacer __RADIUS_SECRET__ depuis .env lors du déploiement
+# ==============================================================================
+
+config wifi-device 'radio0'
+	option type 'mac80211'
+	option path 'platform/soc/c000000.wifi'
+	option band '2g'
+	option channel '6'
+	option htmode 'HE20'
+	option country 'CI'
+	option cell_density '1'
+
+config wifi-device 'radio1'
+	option type 'mac80211'
+	option path 'platform/soc/c000000.wifi+1'
+	option band '5g'
+	option channel '52'
+	option htmode 'HE80'
+	option country 'CI'
+	option cell_density '2'
+
+# SSID 1 : UPL-Campus (5 GHz — WPA2/WPA3-Enterprise 802.1X + Dynamic VLAN)
+config wifi-iface 'wifinet_campus_5g'
+	option device 'radio1'
+	option mode 'ap'
+	option ssid 'UPL-Campus'
+	option encryption 'wpa3-mixed'
+	option ieee80211w '1'
+	option auth_server '10.10.56.41'
+	option auth_port '1812'
+	option auth_secret '__RADIUS_SECRET__'
+	option acct_server '10.10.56.41'
+	option acct_port '1813'
+	option acct_secret '__RADIUS_SECRET__'
+	option nasid 'AP-02-UPL'
+	option dynamic_vlan '1'
+	option vlan_naming '1'
+	option vlan_bridge 'br-lan.'
+	option ieee80211k '1'
+	option rrm_neighbor_report '1'
+	option rrm_beacon_report '1'
+	option bss_transition '1'
+	option wnm_sleep_mode '1'
+	option ieee80211r '1'
+	option mobility_domain 'a1b2'
+	option ft_over_ds '1'
+	option ft_psk_generate_local '0'
+	option network 'vlan30_etudiants'
+
+# SSID 2 : UPL-Invites (2,4 GHz — Isolé sur VLAN 100 + ap_isolate=1)
+config wifi-iface 'wifinet_invites_2g'
+	option device 'radio0'
+	option mode 'ap'
+	option ssid 'UPL-Invites'
+	option encryption 'none'
+	option isolate '1'
+	option max_inactivity '300'
+	option network 'vlan100_invites'

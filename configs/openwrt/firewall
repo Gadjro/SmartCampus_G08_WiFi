@@ -1,0 +1,63 @@
+# ==============================================================================
+# OpenWrt /etc/config/firewall — Isolation stricte des Visiteurs (VLAN 100)
+# Smart Campus UPL — Groupe 08
+# ==============================================================================
+
+config defaults
+	option syn_flood '1'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone
+	option name 'mgmt'
+	list network 'mgmt'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone
+	option name 'campus_auth'
+	list network 'vlan10_admin'
+	list network 'vlan20_enseignants'
+	list network 'vlan30_etudiants'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+
+config zone
+	option name 'invites'
+	list network 'vlan100_invites'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+
+config zone
+	option name 'wan'
+	list network 'wan'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+
+# Autoriser uniquement DHCP (67-68) et DNS (53) sur la passerelle pour les invités
+config rule
+	option name 'Allow-Invites-DHCP-DNS'
+	option src 'invites'
+	option proto 'tcp udp'
+	option dest_port '53 67 68'
+	option target 'ACCEPT'
+
+# BLOQUER explicitement tout trafic du VLAN 100 Invités vers les réseaux internes UPL
+config rule
+	option name 'Block-Invites-To-Internal-Campus'
+	option src 'invites'
+	option dest '*'
+	option dest_ip '10.10.0.0/16'
+	option proto 'all'
+	option target 'DROP'
+
+# Autoriser uniquement la sortie Internet (WAN) pour les invités
+config forwarding
+	option src 'invites'
+	option dest 'wan'
