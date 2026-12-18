@@ -30,7 +30,6 @@ shot_01 = img_to_b64(SHOTS_DIR / "01_heatmap_couverture.png")
 shot_02 = img_to_b64(SHOTS_DIR / "02_plan_frequences.png")
 shot_03 = img_to_b64(SHOTS_DIR / "03_config_openwrt_hostapd.png")
 shot_04 = img_to_b64(SHOTS_DIR / "04_auth_radius_accept_reject.png")
-shot_05 = img_to_b64(SHOTS_DIR / "05_mesures_mobilite_roaming.png")
 shot_06 = img_to_b64(SHOTS_DIR / "06_test_reception_pytest.png")
 
 HTML_CONTENT = f"""<!DOCTYPE html>
@@ -503,7 +502,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ==================== 6. CAPTURE 5 : MOBILITÉ 802.11k/v/r ==================== -->
+<!-- ==================== 6. MOBILITÉ 802.11k/v/r (TABLEAU SIMPLE) ==================== -->
 <div class="figure-page">
   <h1>6. Mobilité sans Coupure (802.11k / v / r)</h1>
   <p>
@@ -512,17 +511,50 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     <strong>802.11v</strong> et <strong>802.11r</strong> préparent ce changement à l'avance.
   </p>
 
-  <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_05}" alt="Mesures simples de mobilité et roaming">
-    <div class="figure-caption">Figure 5 — Force du signal pendant la marche et temps de changement de borne</div>
-  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Indicateur mesuré</th>
+        <th>Sans 802.11k/v/r</th>
+        <th>Avec 802.11k/v/r</th>
+        <th>Résultat</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Force du signal (RSSI)</strong></td>
+        <td>-39 dBm en moyenne</td>
+        <td>-39 dBm (min -55 dBm)</td>
+        <td>Signal fort partout (seuil : -67 dBm)</td>
+      </tr>
+      <tr>
+        <td><strong>Qualité du signal (SNR)</strong></td>
+        <td>56 dB en moyenne</td>
+        <td>56 dB en moyenne</td>
+        <td>Très bonne qualité (seuil : 25 dB)</td>
+      </tr>
+      <tr>
+        <td><strong>Débit utile</strong></td>
+        <td>~600 Mbps</td>
+        <td>676 Mbps en moyenne</td>
+        <td>Navigation et vidéo très fluides</td>
+      </tr>
+      <tr>
+        <td><strong>Temps de changement de borne</strong></td>
+        <td>469 ms (coupure visible)</td>
+        <td><strong>21 à 22 ms</strong></td>
+        <td><strong>95 % plus rapide</strong> (zéro coupure)</td>
+      </tr>
+    </tbody>
+  </table>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      À gauche, le signal reste toujours fort (au-dessus de -55 dBm). À droite, sans ces options,
-      changer de borne coupe le réseau pendant <strong>469 ms</strong>. Avec <strong>802.11k/v/r</strong>,
-      le passage dure seulement <strong>21 à 22 ms</strong> : c'est 95 % plus rapide et l'appel ne coupe jamais.
+      Sans ces options, changer de borne coupe le réseau pendant près d'une demi-seconde
+      (<strong>469 ms</strong>), ce qui coupe les appels. Avec <strong>802.11k/v/r</strong>, le
+      passage d'une borne à l'autre dure seulement <strong>21 à 22 ms</strong> (bien en dessous de
+      la limite de 50 ms) : l'étudiant garde une connexion fluide en marchant sur tout le campus.
     </p>
   </div>
 </div>
