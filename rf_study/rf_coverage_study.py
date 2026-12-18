@@ -92,59 +92,53 @@ def compute_rssi_grid():
 
 
 def plot_heatmap(xs, ys, rssi, snr):
-    fig, ax = plt.subplots(figsize=(11, 6.2), dpi=180)
-    im = ax.imshow(
-        rssi,
-        extent=[0, WIDTH, 0, HEIGHT],
-        origin="lower",
-        cmap="RdYlGn",
-        vmin=-85,
-        vmax=-35,
-        aspect="auto",
-    )
-
-    # Murs
-    for (x1, y1, x2, y2, att, wtype) in WALLS:
-        lw = 3.2 if wtype == "Béton" else 1.8
-        ax.plot([x1, x2], [y1, y2], color="#111827", linewidth=lw)
-
-    # Contour seuil -67 dBm (voix/vidéo)
-    ax.contour(xs, ys, rssi, levels=[-67.0], colors=["#065f46"], linewidths=1.5, linestyles="--")
-
-    # Placement des 3 AP
-    for ap in APS:
-        ax.scatter(ap["x"], ap["y"], s=180, c="#065f46", edgecolors="#ffffff", linewidths=2.2, zorder=5)
-        ax.text(
-            ap["x"], ap["y"] + 1.8,
-            f"{ap['id']}\n({ap['zone']})\n2.4G:ch{ap['ch_24']} | 5G:ch{ap['ch_5']}",
-            ha="center", va="bottom", fontsize=8, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="#ffffff", edgecolor="#065f46", alpha=0.92),
-            zorder=6,
-        )
-
-    # Annotations des zones
-    ax.text(10, 4, "Amphithéâtre\n(Zone dense)", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-    ax.text(10, 30, "Hall Accueil\n(UPL-Invites)", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-    ax.text(30, 5, "Laboratoire R&T", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-    ax.text(30, 29, "Salles de TD", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-    ax.text(50, 5, "Administration", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-    ax.text(50, 29, "Bibliothèque", ha="center", fontsize=8.5, color="#1f2937", fontweight="bold")
-
-    cbar = fig.colorbar(im, ax=ax, pad=0.02)
-    cbar.set_label("RSSI estimé à 5 GHz (dBm)", fontsize=9.5, fontweight="bold")
+    fig, ax = plt.subplots(figsize=(10.5, 4.8), dpi=180)
 
     cov_67 = float(np.mean(rssi >= -67.0) * 100.0)
     cov_70 = float(np.mean(rssi >= -70.0) * 100.0)
     mean_snr = float(np.mean(snr))
 
+    # Bâtiment en 3 zones simples et lisibles
+    zones = [
+        (0.0, 20.0, "Zone 1 : Hall & Amphithéâtre\n(UPL-Campus + UPL-Invites)"),
+        (20.0, 20.0, "Zone 2 : Salles de TD & Labo R&T\n(UPL-Campus)"),
+        (40.0, 20.0, "Zone 3 : Administration & Bibliothèque\n(UPL-Campus)"),
+    ]
+    for zx, zw, zlabel in zones:
+        rect = patches.Rectangle((zx, 0), zw, HEIGHT, facecolor="#ecfdf5", edgecolor="#065f46", linewidth=2)
+        ax.add_patch(rect)
+        ax.text(zx + zw / 2.0, 4.5, zlabel, ha="center", va="center",
+                fontsize=9.5, fontweight="bold", color="#065f46")
+
+    # Cercles de couverture Wi-Fi simples autour de chaque borne
+    for ap in APS:
+        circle_outer = patches.Circle((ap["x"], ap["y"]), 14.5, facecolor="#10b981", alpha=0.16,
+                                      edgecolor="#065f46", linestyle="--", linewidth=1.6)
+        circle_inner = patches.Circle((ap["x"], ap["y"]), 7.5, facecolor="#065f46", alpha=0.14,
+                                      edgecolor="none")
+        ax.add_patch(circle_outer)
+        ax.add_patch(circle_inner)
+        ax.scatter(ap["x"], ap["y"], s=200, c="#065f46", edgecolors="#ffffff", linewidths=2.2, zorder=5)
+        ax.text(
+            ap["x"], ap["y"] + 3.0,
+            f"{ap['id']}\n2,4G : ch {ap['ch_24']}  |  5G : ch {ap['ch_5']}",
+            ha="center", va="bottom", fontsize=9, fontweight="bold", color="#065f46",
+            bbox=dict(boxstyle="round,pad=0.35", facecolor="#ffffff", edgecolor="#065f46", linewidth=1.5),
+            zorder=6,
+        )
+
+    ax.set_xlim(-1, WIDTH + 1)
+    ax.set_ylim(-1, HEIGHT + 2)
+    ax.set_xticks([0, 20, 40, 60])
+    ax.set_xticklabels(["0 m", "20 m", "40 m", "60 m"])
+    ax.set_yticks([0, 35])
+    ax.set_yticklabels(["0 m", "35 m"])
     ax.set_title(
-        f"Étude de Couverture Radio Wi-Fi 6 (5 GHz) — Smart Campus UPL (3 Points d'Accès)\n"
-        f"Couverture ≥ -67 dBm : {cov_67:.1f}%  |  ≥ -70 dBm : {cov_70:.1f}%  |  SNR moyen : {mean_snr:.1f} dB",
-        fontsize=11, fontweight="bold", color="#065f46", pad=10,
+        f"Plan de Couverture des 3 Bornes Wi-Fi — Smart Campus UPL ({cov_67:.1f} % couvert)",
+        fontsize=12, fontweight="bold", color="#065f46", pad=10,
     )
-    ax.set_xlabel("Longueur du bâtiment (mètres)", fontsize=9.5)
-    ax.set_ylabel("Largeur du bâtiment (mètres)", fontsize=9.5)
-    ax.grid(True, linestyle=":", alpha=0.35, color="#374151")
+    for spine in ["top", "right"]:
+        ax.spines[spine].set_visible(False)
 
     plt.tight_layout()
     out_path = OUT_DIR / "heatmap_couverture_upl.png"
