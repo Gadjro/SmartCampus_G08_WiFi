@@ -505,26 +505,24 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
 <!-- ==================== 6. CAPTURE 5 : MOBILITÉ 802.11k/v/r ==================== -->
 <div class="figure-page">
-  <h1>6. Mobilité sans Coupure : Mécanismes 802.11k / v / r</h1>
+  <h1>6. Mobilité sans Coupure (802.11k / v / r)</h1>
   <p>
-    Nous avons mesuré la qualité du signal (RSSI, SNR), le débit, la latence et le temps de
-    changement de borne quand un étudiant marche de <code>AP-01</code> vers <code>AP-03</code>.
-    Les options <strong>802.11k</strong> (repérage des bornes voisines), <strong>802.11v</strong>
-    (aide au basculement) et <strong>802.11r</strong> (connexion rapide) ont été activées.
+    Quand un étudiant se déplace d'une borne à une autre en plein appel vidéo, le téléphone doit
+    changer de borne rapidement sans couper la connexion. Les options <strong>802.11k</strong>,
+    <strong>802.11v</strong> et <strong>802.11r</strong> préparent ce changement à l'avance.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_05}" alt="Mesures de mobilité et roaming">
-    <div class="figure-caption">Figure 5 — Mesures de signal, débit, latence et temps de bascule (avec et sans 802.11k/v/r)</div>
+    <img src="data:image/png;base64,{shot_05}" alt="Mesures simples de mobilité et roaming">
+    <div class="figure-caption">Figure 5 — Force du signal pendant la marche et temps de changement de borne</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Sans itinérance rapide, changer de borne coupe la connexion pendant environ <strong>469 ms</strong>,
-      ce qui interrompt les appels. Avec <strong>802.11k/v/r</strong>, la bascule dure seulement
-      <strong>21 à 22 ms</strong> (soit <strong>95 % plus rapide</strong>), bien en dessous de la
-      limite de 50 ms, avec un débit moyen de <strong>676 Mbps</strong>.
+      À gauche, le signal reste toujours fort (au-dessus de -55 dBm). À droite, sans ces options,
+      changer de borne coupe le réseau pendant <strong>469 ms</strong>. Avec <strong>802.11k/v/r</strong>,
+      le passage dure seulement <strong>21 à 22 ms</strong> : c'est 95 % plus rapide et l'appel ne coupe jamais.
     </p>
   </div>
 </div>
@@ -552,6 +550,37 @@ HTML_CONTENT = f"""<!DOCTYPE html>
       dans le <strong>VLAN 100</strong>.
     </p>
   </div>
+</div>
+
+<!-- ==================== 8. CONCLUSION & PERSPECTIVES ==================== -->
+<div class="figure-page">
+  <h1>8. Conclusion et Perspectives</h1>
+  <p>
+    Ce projet nous a permis de concevoir et de valider une infrastructure Wi-Fi complète et
+    sécurisée pour le <strong>Smart Campus UPL</strong>, en répondant à toutes les exigences du
+    cahier des charges du <strong>Groupe 08</strong> :
+  </p>
+
+  <div class="interp-box" style="margin-bottom: 18px;">
+    <div class="interp-title">Bilan des réalisations</div>
+    <p>
+      • <strong>Couverture et fréquences :</strong> 3 points d'accès bien placés assurent une couverture
+      de 99,91 % sans interférences entre canaux.<br>
+      • <strong>Sécurité et séparation des réseaux :</strong> <code>UPL-Campus</code> authentifie chaque
+      utilisateur via RADIUS (VLAN 10, 20, 30), tandis que <code>UPL-Invites</code> isole les visiteurs
+      dans le VLAN 100.<br>
+      • <strong>Mobilité fluide :</strong> l'activation de 802.11k/v/r réduit le temps de changement
+      de borne à environ 22 ms, garantissant la continuité des appels et des cours en ligne.
+    </p>
+  </div>
+
+  <h2>Perspectives d'évolution</h2>
+  <p>
+    Pour aller plus loin lors du déploiement grandeur nature sur le campus, l'infrastructure pourra
+    être enrichie par un portail captif personnalisé pour les visiteurs, l'extension vers la bande
+    6 GHz (Wi-Fi 6E / Wi-Fi 7) dans les amphithéâtres à très forte densité, ainsi que le suivi en
+    temps réel de la charge radio depuis la supervision centrale du campus.
+  </p>
 </div>
 
 </body>

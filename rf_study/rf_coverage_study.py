@@ -154,45 +154,46 @@ def plot_heatmap(xs, ys, rssi, snr):
 
 
 def plot_frequency_plan():
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), dpi=180)
+    fig, ax = plt.subplots(figsize=(10.5, 4.8), dpi=180)
 
-    # 2.4 GHz (Canaux 1, 6, 11 - 20 MHz)
-    ax1 = axes[0]
-    ch_24 = [(1, "AP-01 (ch 1)\n2412 MHz", "#065f46"),
-             (6, "AP-02 (ch 6)\n2437 MHz", "#047857"),
-             (11, "AP-03 (ch 11)\n2462 MHz", "#10b981")]
-    for ch, label, col in ch_24:
-        x = np.linspace(ch - 2.2, ch + 2.2, 100)
-        y = np.maximum(0, 1 - ((x - ch) / 2.2) ** 2)
-        ax1.fill_between(x, 0, y, color=col, alpha=0.28)
-        ax1.plot(x, y, color=col, linewidth=2)
-        ax1.text(ch, 1.05, label, ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#065f46")
-    ax1.set_xlim(-1.5, 13.5)
-    ax1.set_ylim(0, 1.32)
-    ax1.set_xticks(range(1, 12))
-    ax1.set_yticks([])
-    ax1.set_title("Bande 2,4 GHz — Canaux non-chevauchants (20 MHz)", fontsize=10, fontweight="bold", color="#065f46")
-    ax1.set_xlabel("Numéro de canal IEEE 802.11b/g/n/ax")
-    ax1.grid(axis="x", linestyle=":", alpha=0.4)
+    bands = [
+        ("Bande 2,4 GHz\n(Portée large)", 2.2, [
+            ("AP-01\nCanal 1", "#065f46"),
+            ("AP-02\nCanal 6", "#047857"),
+            ("AP-03\nCanal 11", "#10b981"),
+        ]),
+        ("Bande 5 GHz\n(Haut débit)", 1.2, [
+            ("AP-01\nCanal 36", "#065f46"),
+            ("AP-02\nCanal 52", "#047857"),
+            ("AP-03\nCanal 100", "#10b981"),
+        ]),
+        ("Bande 6 GHz\n(Wi-Fi 6E / 7)", 0.2, [
+            ("AP-01\nCanal 1", "#065f46"),
+            ("AP-02\nCanal 37", "#047857"),
+            ("AP-03\nCanal 73", "#10b981"),
+        ]),
+    ]
 
-    # 5 GHz (Canaux 36, 52, 100 - 40/80 MHz sans chevauchement)
-    ax2 = axes[1]
-    ch_5 = [(1, "AP-01 (ch 36)\n5180 MHz", "#065f46"),
-            (2.5, "AP-02 (ch 52 DFS)\n5260 MHz", "#047857"),
-            (4, "AP-03 (ch 100 DFS)\n5500 MHz", "#10b981")]
-    for pos, label, col in ch_5:
-        rect = patches.FancyBboxPatch((pos - 0.55, 0.05), 1.1, 0.9, boxstyle="round,pad=0.04",
-                                      facecolor=col, alpha=0.25, edgecolor=col, linewidth=2)
-        ax2.add_patch(rect)
-        ax2.text(pos, 0.5, label, ha="center", va="center", fontsize=8.5, fontweight="bold", color="#065f46")
-    ax2.set_xlim(0, 5)
-    ax2.set_ylim(0, 1.2)
-    ax2.set_xticks([1, 2.5, 4])
-    ax2.set_xticklabels(["UNII-1 (ch 36)", "UNII-2A (ch 52)", "UNII-2C (ch 100)"])
-    ax2.set_yticks([])
-    ax2.set_title("Bande 5 GHz — Canaux isolés (40/80 MHz, zéro interférence)", fontsize=10, fontweight="bold", color="#065f46")
-    ax2.set_xlabel("Sous-bandes 5 GHz (Wi-Fi 6)")
-    ax2.grid(axis="x", linestyle=":", alpha=0.4)
+    for band_label, y_pos, aps in bands:
+        ax.text(0.1, y_pos + 0.32, band_label, ha="left", va="center",
+                fontsize=10, fontweight="bold", color="#065f46")
+        for idx, (ap_text, col) in enumerate(aps):
+            x_pos = 2.4 + idx * 2.5
+            rect = patches.FancyBboxPatch(
+                (x_pos, y_pos), 1.9, 0.65, boxstyle="round,pad=0.05",
+                facecolor=col, alpha=0.16, edgecolor=col, linewidth=2.2
+            )
+            ax.add_patch(rect)
+            ax.text(x_pos + 0.95, y_pos + 0.325, ap_text, ha="center", va="center",
+                    fontsize=9.5, fontweight="bold", color="#065f46")
+
+    ax.set_xlim(0, 9.8)
+    ax.set_ylim(-0.05, 3.15)
+    ax.axis("off")
+    ax.set_title(
+        "Plan de Fréquences : 1 canal séparé par borne (zéro interférence)",
+        fontsize=12, fontweight="bold", color="#065f46", pad=10
+    )
 
     plt.tight_layout()
     out_path = OUT_DIR / "plan_frequences_canaux.png"

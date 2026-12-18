@@ -94,68 +94,40 @@ def run_simulation():
         # Baisse brève du débit sans 11r
         throughput[idx] *= 0.88
 
-    # Génération du graphique multi-panneaux
-    fig, axes = plt.subplots(2, 2, figsize=(11.5, 7.2), dpi=180)
+    # Génération d'un graphique simple et lisible (2 panneaux côte à côte)
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.6), dpi=180)
 
-    # 1. RSSI par AP & RSSI actif
-    ax = axes[0, 0]
-    ax.plot(times, rssi_ap1, "--", color="#6ee7b7", linewidth=1.4, label="AP-01 (ch 36)")
-    ax.plot(times, rssi_ap2, "--", color="#34d399", linewidth=1.4, label="AP-02 (ch 52)")
-    ax.plot(times, rssi_ap3, "--", color="#10b981", linewidth=1.4, label="AP-03 (ch 100)")
-    ax.plot(times, active_rssi, color="#065f46", linewidth=2.4, label="RSSI Client (802.11k/v/r)")
-    ax.axhline(-67, color="#dc2626", linestyle=":", linewidth=1.2, label="Seuil VoIP (-67 dBm)")
-    ax.set_title("1. RSSI le long du parcours (AP-01 → AP-02 → AP-03)", fontsize=10, fontweight="bold", color="#065f46")
-    ax.set_xlabel("Temps de déplacement (s)")
-    ax.set_ylabel("RSSI (dBm)")
-    ax.legend(fontsize=7.5, loc="lower right")
+    # 1. Signal reçu (RSSI) le long du déplacement
+    ax = axes[0]
+    ax.plot(times, active_rssi, color="#065f46", linewidth=2.6, label="Signal du téléphone (802.11k/v/r)")
+    ax.axhline(-67, color="#dc2626", linestyle="--", linewidth=1.4, label="Limite qualité appel (-67 dBm)")
+    ax.set_title("1. Force du signal pendant la marche\n(AP-01 → AP-02 → AP-03)", fontsize=10.5, fontweight="bold", color="#065f46")
+    ax.set_xlabel("Temps de marche (secondes)")
+    ax.set_ylabel("Force du signal RSSI (dBm)")
+    ax.set_ylim(-75, -18)
+    ax.legend(fontsize=8.5, loc="lower right")
     ax.grid(True, linestyle=":", alpha=0.4)
 
-    # 2. SNR et Débit utile Wi-Fi 6
-    ax = axes[0, 1]
-    ax2 = ax.twinx()
-    l1 = ax.plot(times, snr, color="#047857", linewidth=2, label="SNR (dB)")
-    l2 = ax2.plot(times, throughput, color="#065f46", linestyle="-.", linewidth=2, label="Débit utile (Mbps)")
-    ax.set_title("2. Rapport Signal/Bruit (SNR) et Débit Wi-Fi 6", fontsize=10, fontweight="bold", color="#065f46")
-    ax.set_xlabel("Temps de déplacement (s)")
-    ax.set_ylabel("SNR (dB)", color="#047857")
-    ax2.set_ylabel("Débit TCP (Mbps)", color="#065f46")
-    lines = l1 + l2
-    labels = [l.get_label() for l in lines]
-    ax.legend(lines, labels, fontsize=8, loc="lower right")
-    ax.grid(True, linestyle=":", alpha=0.4)
-
-    # 3. Latence et pics d'itinérance
-    ax = axes[1, 0]
-    ax.plot(times, latency_no_kvr, color="#9ca3af", linewidth=1.6, label="Sans 802.11k/v/r (pic ~500 ms)")
-    ax.plot(times, latency_kvr, color="#065f46", linewidth=2.2, label="Avec 802.11k/v/r (pic < 35 ms)")
-    ax.set_title("3. Latence réseau et impact du Roaming", fontsize=10, fontweight="bold", color="#065f46")
-    ax.set_xlabel("Temps de déplacement (s)")
-    ax.set_ylabel("Latence RTT (ms)")
-    ax.legend(fontsize=8, loc="upper right")
-    ax.grid(True, linestyle=":", alpha=0.4)
-
-    # 4. Comparaison temps de roaming (barres)
-    ax = axes[1, 1]
-    categories = ["Roaming 1\n(AP-01 → AP-02)", "Roaming 2\n(AP-02 → AP-03)"]
+    # 2. Comparaison simple du temps de changement de borne
+    ax = axes[1]
+    categories = ["Passage 1\n(AP-01 → AP-02)", "Passage 2\n(AP-02 → AP-03)"]
     x_pos = np.arange(len(categories))
     w = 0.34
-    ax.bar(x_pos - w / 2, roam_times_legacy_ms[:2], width=w, color="#d1d5db", edgecolor="#4b5563", label="802.1X Classique")
-    ax.bar(x_pos + w / 2, roam_times_kvr_ms[:2], width=w, color="#065f46", label="802.11k/v/r (Fast FT)")
-    ax.axhline(50, color="#047857", linestyle="--", linewidth=1.2, label="Seuil temps réel (50 ms)")
+    ax.bar(x_pos - w / 2, roam_times_legacy_ms[:2], width=w, color="#d1d5db", edgecolor="#4b5563", label="Sans 802.11k/v/r (coupure)")
+    ax.bar(x_pos + w / 2, roam_times_kvr_ms[:2], width=w, color="#065f46", label="Avec 802.11k/v/r (fluide)")
+    ax.axhline(50, color="#047857", linestyle="--", linewidth=1.3, label="Seuil sans coupure (50 ms)")
     for i, (v_leg, v_kvr) in enumerate(zip(roam_times_legacy_ms[:2], roam_times_kvr_ms[:2])):
-        ax.text(i - w / 2, v_leg + 12, f"{v_leg} ms", ha="center", fontsize=8.5, fontweight="bold", color="#374151")
-        ax.text(i + w / 2, v_kvr + 12, f"{v_kvr} ms", ha="center", fontsize=8.5, fontweight="bold", color="#065f46")
+        ax.text(i - w / 2, v_leg + 12, f"{v_leg} ms", ha="center", fontsize=9, fontweight="bold", color="#374151")
+        ax.text(i + w / 2, v_kvr + 12, f"{v_kvr} ms", ha="center", fontsize=9, fontweight="bold", color="#065f46")
     ax.set_xticks(x_pos)
     ax.set_xticklabels(categories)
-    ax.set_ylim(0, max(roam_times_legacy_ms[:2]) * 1.2)
-    ax.set_title("4. Temps de bascule (Handoff) : Gain 802.11k/v/r", fontsize=10, fontweight="bold", color="#065f46")
+    ax.set_ylim(0, max(roam_times_legacy_ms[:2]) * 1.22)
+    ax.set_title("2. Temps de changement de borne\n(95 % plus rapide avec 802.11k/v/r)", fontsize=10.5, fontweight="bold", color="#065f46")
     ax.set_ylabel("Durée de coupure (ms)")
-    ax.legend(fontsize=8, loc="upper right")
+    ax.legend(fontsize=8.5, loc="upper right")
     ax.grid(axis="y", linestyle=":", alpha=0.4)
 
-    plt.suptitle("Campagne de Mesures Radio & Mobilité 802.11k/v/r — Smart Campus UPL (Groupe 08)",
-                 fontsize=12, fontweight="bold", color="#065f46", y=0.99)
-    plt.tight_layout(rect=[0, 0, 1, 0.96])
+    plt.tight_layout()
     out_img = OUT_DIR / "mesures_mobilite_roaming.png"
     plt.savefig(out_img, dpi=180)
     plt.close(fig)
