@@ -1,6 +1,8 @@
-FROM freeradius/freeradius-server:latest-alpine
+FROM alpine:3.20
 
-COPY clients.conf /etc/raddb/clients.conf
+RUN apk add --no-cache freeradius freeradius-eap freeradius-radclient
+
+COPY clients.conf /etc/raddb/clients.conf.tpl
 COPY users /etc/raddb/mods-config/files/authorize.tpl
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh

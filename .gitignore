@@ -5,6 +5,7 @@
 
 # Clés privées et certificats générés localement
 lab/certs/
+lab/openwrt_vm/
 *.key
 *.pem
 *.crt

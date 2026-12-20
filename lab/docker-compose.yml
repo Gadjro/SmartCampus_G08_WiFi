@@ -1,5 +1,6 @@
 services:
   radius-01:
+    image: upl-freeradius
     build:
       context: ./freeradius
     container_name: upl-radius-01
@@ -16,6 +17,7 @@ services:
     restart: unless-stopped
 
   radius-02:
+    image: upl-freeradius
     build:
       context: ./freeradius
     container_name: upl-radius-02
