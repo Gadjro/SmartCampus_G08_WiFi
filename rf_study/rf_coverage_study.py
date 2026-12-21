@@ -151,42 +151,37 @@ def plot_frequency_plan():
     fig, ax = plt.subplots(figsize=(10.5, 4.8), dpi=180)
 
     bands = [
-        ("Bande 2,4 GHz\n(Portée large)", 2.2, [
+        ("Bande 2,4 GHz\n(Largeur 20 MHz)", 1.5, [
             ("AP-01\nCanal 1", "#065f46"),
             ("AP-02\nCanal 6", "#047857"),
             ("AP-03\nCanal 11", "#10b981"),
         ]),
-        ("Bande 5 GHz\n(Haut débit)", 1.2, [
+        ("Bande 5 GHz\n(Largeur 80 MHz)", 0.4, [
             ("AP-01\nCanal 36", "#065f46"),
-            ("AP-02\nCanal 52", "#047857"),
-            ("AP-03\nCanal 100", "#10b981"),
-        ]),
-        ("Bande 6 GHz\n(Wi-Fi 6E / 7)", 0.2, [
-            ("AP-01\nCanal 1", "#065f46"),
-            ("AP-02\nCanal 37", "#047857"),
-            ("AP-03\nCanal 73", "#10b981"),
+            ("AP-02\nCanal 52 (DFS)", "#047857"),
+            ("AP-03\nCanal 100 (DFS)", "#10b981"),
         ]),
     ]
 
     for band_label, y_pos, aps in bands:
-        ax.text(0.1, y_pos + 0.32, band_label, ha="left", va="center",
+        ax.text(0.1, y_pos + 0.35, band_label, ha="left", va="center",
                 fontsize=10, fontweight="bold", color="#065f46")
         for idx, (ap_text, col) in enumerate(aps):
-            x_pos = 2.4 + idx * 2.5
+            x_pos = 2.5 + idx * 2.5
             rect = patches.FancyBboxPatch(
-                (x_pos, y_pos), 1.9, 0.65, boxstyle="round,pad=0.05",
+                (x_pos, y_pos), 1.9, 0.7, boxstyle="round,pad=0.05",
                 facecolor=col, alpha=0.16, edgecolor=col, linewidth=2.2
             )
             ax.add_patch(rect)
-            ax.text(x_pos + 0.95, y_pos + 0.325, ap_text, ha="center", va="center",
+            ax.text(x_pos + 0.95, y_pos + 0.35, ap_text, ha="center", va="center",
                     fontsize=9.5, fontweight="bold", color="#065f46")
 
-    ax.set_xlim(0, 9.8)
-    ax.set_ylim(-0.05, 3.15)
+    ax.set_xlim(0, 9.9)
+    ax.set_ylim(0.0, 2.55)
     ax.axis("off")
     ax.set_title(
-        "Plan de Fréquences : 1 canal séparé par borne (zéro interférence)",
-        fontsize=12, fontweight="bold", color="#065f46", pad=10
+        "Plan de Fréquences (2,4 GHz et 5 GHz) — Limiter les interférences entre bornes",
+        fontsize=11.5, fontweight="bold", color="#065f46", pad=10
     )
 
     plt.tight_layout()

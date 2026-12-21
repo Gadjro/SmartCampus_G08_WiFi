@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
 Génère le Rapport Technique Final PDF (UTT LOKO — Style A Éditorial Moderne)
-Version épurée, simple et claire, sans jargon lourd, conforme au cahier des charges G08.
-Binôme : BROU TRACY & ZAO RUTH
+Corrigé selon Consignes_correction_rapport_Groupe08.pdf :
+- Distinction rigoureuse Réel / Simulé / Perspective (aucune exagération)
+- Cohérence WPA2-Enterprise (PMF optionnel), canaux 2,4/5 GHz (DFS), VLAN 90 management
+- Captures authentiques avec secrets masqués + Interfaces Graphiques (LuCI & FreeRADIUS GUI)
+- Tableau de suivi & Limites du prototype
+Binôme : BROU TRACY & ZAO RUTH — Groupe 08 (Smart Campus UPL)
 """
 
 import base64
@@ -31,6 +35,8 @@ shot_02 = img_to_b64(SHOTS_DIR / "02_plan_frequences.png")
 shot_03 = img_to_b64(SHOTS_DIR / "03_config_openwrt_hostapd.png")
 shot_04 = img_to_b64(SHOTS_DIR / "04_auth_radius_accept_reject.png")
 shot_06 = img_to_b64(SHOTS_DIR / "06_test_reception_pytest.png")
+shot_07 = img_to_b64(SHOTS_DIR / "07_openwrt_luci_web.png")
+shot_08 = img_to_b64(SHOTS_DIR / "08_freeradius_web_gui.png")
 
 HTML_CONTENT = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -65,7 +71,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   body {{
     font-family: "DejaVu Sans", Arial, sans-serif;
-    font-size: 10.5pt;
+    font-size: 10.2pt;
     line-height: 1.65;
     color: #1f2937;
     background: #ffffff;
@@ -103,10 +109,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     text-align: right;
   }}
 
-  .header-side img {{
-    height: 54px;
-    width: auto;
-  }}
+  .header-side img {{ height: 54px; width: auto; }}
 
   .header-text {{
     font-size: 8.5pt;
@@ -115,10 +118,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     font-weight: bold;
   }}
 
-  .cover-main {{
-    margin-top: 22mm;
-    margin-bottom: 16mm;
-  }}
+  .cover-main {{ margin-top: 22mm; margin-bottom: 16mm; }}
 
   .cover-kicker {{
     display: inline-block;
@@ -134,7 +134,7 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   }}
 
   .cover-title {{
-    font-size: 21pt;
+    font-size: 20.5pt;
     line-height: 1.3;
     color: #065f46;
     font-weight: bold;
@@ -142,24 +142,20 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   }}
 
   .cover-desc {{
-    font-size: 11pt;
+    font-size: 10.8pt;
     line-height: 1.65;
     color: #374151;
-    margin: 0 0 26px 0;
+    margin: 0 0 24px 0;
   }}
 
   .cover-meta {{
     background: #ecfdf5;
     border-left: 4px solid #065f46;
-    padding: 18px 22px;
+    padding: 16px 20px;
     border-radius: 0 6px 6px 0;
   }}
 
-  .cover-meta p {{
-    margin: 6px 0;
-    font-size: 10.5pt;
-    text-align: left;
-  }}
+  .cover-meta p {{ margin: 6px 0; font-size: 10.2pt; text-align: left; }}
 
   .cover-footer {{
     border-top: 1px solid #a7f3d0;
@@ -171,33 +167,30 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   }}
 
   h1 {{
-    font-size: 15.5pt;
+    font-size: 15pt;
     color: #065f46;
     border-bottom: 2px solid #065f46;
     padding-bottom: 6px;
     margin-top: 0;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     page-break-after: avoid;
   }}
 
   h2 {{
-    font-size: 12pt;
+    font-size: 11.5pt;
     color: #065f46;
-    margin-top: 20px;
-    margin-bottom: 10px;
+    margin-top: 18px;
+    margin-bottom: 8px;
     page-break-after: avoid;
   }}
 
-  p {{
-    margin: 0 0 12px 0;
-    text-align: justify;
-  }}
+  p {{ margin: 0 0 11px 0; text-align: justify; }}
 
   table {{
     width: 100%;
     border-collapse: collapse;
-    margin: 14px 0 18px 0;
-    font-size: 9.5pt;
+    margin: 12px 0 16px 0;
+    font-size: 9.2pt;
     page-break-inside: avoid;
   }}
 
@@ -205,23 +198,19 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     background: #065f46;
     color: #ffffff;
     text-align: left;
-    padding: 9px 11px;
+    padding: 8px 10px;
     font-weight: bold;
   }}
 
   td {{
-    padding: 8px 11px;
+    padding: 7px 10px;
     border-bottom: 1px solid #a7f3d0;
     vertical-align: top;
   }}
 
-  tr:nth-child(even) td {{
-    background: #ecfdf5;
-  }}
+  tr:nth-child(even) td {{ background: #ecfdf5; }}
 
-  .figure-page {{
-    page-break-before: always;
-  }}
+  .figure-page {{ page-break-before: always; }}
 
   .figure-frame {{
     border: 1px solid #a7f3d0;
@@ -229,12 +218,12 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     padding: 10px;
     border-radius: 6px;
     text-align: center;
-    margin: 12px 0 16px 0;
+    margin: 10px 0 14px 0;
   }}
 
   .figure-frame img {{
     max-width: 100%;
-    max-height: 122mm;
+    max-height: 118mm;
     width: auto;
     height: auto;
     display: block;
@@ -242,10 +231,10 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   }}
 
   .figure-caption {{
-    font-size: 9pt;
+    font-size: 8.8pt;
     color: #065f46;
     font-weight: bold;
-    margin-top: 8px;
+    margin-top: 7px;
   }}
 
   .interp-box {{
@@ -253,27 +242,35 @@ HTML_CONTENT = f"""<!DOCTYPE html>
     border: 1px solid #a7f3d0;
     border-left: 4px solid #065f46;
     border-radius: 0 6px 6px 0;
-    padding: 14px 18px;
+    padding: 12px 16px;
     margin-top: 10px;
     page-break-inside: avoid;
   }}
 
   .interp-title {{
-    font-size: 10.5pt;
+    font-size: 10pt;
     font-weight: bold;
     color: #065f46;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }}
 
-  .interp-box p {{
-    margin: 0;
-    font-size: 10pt;
-    line-height: 1.65;
+  .interp-box p {{ margin: 0; font-size: 9.8pt; line-height: 1.6; }}
+
+  .tag {{
+    display: inline-block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #065f46;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 8.2pt;
+    font-weight: bold;
+    vertical-align: middle;
   }}
 
   code {{
     font-family: "DejaVu Sans Mono", monospace;
-    font-size: 9pt;
+    font-size: 8.8pt;
     background: #ecfdf5;
     color: #065f46;
     padding: 1px 5px;
@@ -298,11 +295,11 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
   <div class="cover-main">
     <div class="cover-kicker">Rapport Technique Final — Projet Intégrateur</div>
-    <h1 class="cover-title" style="border:none;">Réseau Wi-Fi et Mobilité d'un Smart Campus<br>(WPA3-Enterprise, 802.1X/RADIUS &amp; Itinérance 802.11k/v/r)</h1>
+    <h1 class="cover-title" style="border:none;">Réseau Wi-Fi et Mobilité d'un Smart Campus<br>(WPA2/WPA3-Enterprise, 802.1X/RADIUS &amp; Itinérance 802.11k/v/r)</h1>
     <p class="cover-desc">
-      Mise en place du réseau sans fil du campus : couverture radio par 3 points d'accès,
-      séparation des étudiants et des visiteurs, authentification centralisée via RADIUS
-      et déplacement fluide sans coupure entre les bornes.
+      Conception radio, configuration multi-SSID sous OpenWrt et hostapd, authentification
+      centralisée FreeRADIUS avec attribution dynamique de VLAN, isolation des visiteurs et
+      étude des mécanismes de mobilité.
     </p>
 
     <div class="cover-meta">
@@ -319,231 +316,280 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ==================== 1. PRÉSENTATION & ARCHITECTURE ==================== -->
-<h1>1. Mission et Architecture du Réseau Wi-Fi</h1>
+<!-- ==================== 1. MISSION, ARCHITECTURE & VLAN ==================== -->
+<h1>1. Mission, Architecture et Plan d'Adressage</h1>
 <p>
-  Dans le cadre du Smart Campus UPL, notre groupe (<strong>Groupe 08</strong>) assure la couverture
-  Wi-Fi du campus et la mobilité des utilisateurs. Chaque personne se connecte avec son compte
-  universitaire sur un réseau sécurisé (<code>UPL-Campus</code>), tandis que les visiteurs utilisent
-  un réseau séparé (<code>UPL-Invites</code>) qui donne uniquement accès à Internet.
+  Le <strong>Groupe 08</strong> assure la couverture sans fil du Smart Campus UPL et la mobilité
+  des usagers. L'architecture repose sur deux réseaux Wi-Fi : <code>UPL-Campus</code> (sécurisé
+  par 802.1X/RADIUS avec attribution dynamique de VLAN) et <code>UPL-Invites</code> (isolé sur
+  le VLAN 100 avec accès Internet seul).
 </p>
 
-<h2>1.1 Architecture simplifiée en trois blocs</h2>
-<div style="margin: 16px 0; text-align:center;">
-  <svg width="100%" height="195" viewBox="0 0 690 195" xmlns="http://www.w3.org/2000/svg">
-    <rect x="8" y="18" width="198" height="158" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="107" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">1. ACCÈS WI-FI (G08)</text>
-    <text x="107" y="74" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">3 Bornes : AP-01, AP-02, AP-03</text>
-    <text x="107" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Campus (WPA2/WPA3-Ent.)</text>
-    <text x="107" y="118" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Invites (Visiteurs isolés)</text>
-    <text x="107" y="144" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9" font-weight="bold" fill="#065f46">Mobilité 802.11k / v / r</text>
+<h2>1.1 Architecture fonctionnelle en trois blocs</h2>
+<div style="margin: 12px 0; text-align:center;">
+  <svg width="100%" height="185" viewBox="0 0 690 185" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="14" width="198" height="154" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="107" y="40" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">1. ACCÈS WI-FI (G08)</text>
+    <text x="107" y="68" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">3 Bornes : AP-01, AP-02, AP-03</text>
+    <text x="107" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Campus (802.1X / Dynamic VLAN)</text>
+    <text x="107" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">UPL-Invites (VLAN 100 isolé)</text>
+    <text x="107" y="138" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9" font-weight="bold" fill="#065f46">Mobilité : 802.11k / v / r</text>
 
-    <line x1="206" y1="97" x2="242" y2="97" stroke="#065f46" stroke-width="2.2"/>
-    <polygon points="242,92 252,97 242,102" fill="#065f46"/>
+    <line x1="206" y1="91" x2="242" y2="91" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="242,86 252,91 242,96" fill="#065f46"/>
 
-    <rect x="252" y="18" width="198" height="158" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
-    <text x="351" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">2. CONTRÔLE &amp; ADRESSES</text>
-    <text x="351" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">RADIUS-01 et RADIUS-02 (G07)</text>
-    <text x="351" y="96" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Vérifie l'identité et le VLAN)</text>
-    <text x="351" y="122" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">DHCP-01 et DHCP-02 (G03)</text>
-    <text x="351" y="142" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(Attribue l'adresse IP)</text>
+    <rect x="252" y="14" width="198" height="154" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2"/>
+    <text x="351" y="40" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">2. CONTRÔLE AAA &amp; IP</text>
+    <text x="351" y="70" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">FreeRADIUS-01 &amp; 02 (G07)</text>
+    <text x="351" y="90" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">(10.10.56.41 / 42 — VLAN 10/20/30)</text>
+    <text x="351" y="116" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">DHCP-01 &amp; DHCP-02 (G03)</text>
+    <text x="351" y="138" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Routage inter-VLAN (G01)</text>
 
-    <line x1="450" y1="97" x2="486" y2="97" stroke="#065f46" stroke-width="2.2"/>
-    <polygon points="486,92 496,97 486,102" fill="#065f46"/>
+    <line x1="450" y1="91" x2="486" y2="91" stroke="#065f46" stroke-width="2.2"/>
+    <polygon points="486,86 496,91 486,96" fill="#065f46"/>
 
-    <rect x="496" y="18" width="186" height="158" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
-    <text x="589" y="45" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">3. SERVICES CAMPUS</text>
-    <text x="589" y="76" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Pare-feu de sécurité (G06)</text>
-    <text x="589" y="100" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">DNS campus.test (G04)</text>
-    <text x="589" y="124" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Plateforme Moodle (G09)</text>
-    <text x="589" y="146" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Accès Internet filtré</text>
+    <rect x="496" y="14" width="186" height="154" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="2"/>
+    <text x="589" y="40" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="11" font-weight="bold" fill="#065f46">3. SERVICES CAMPUS</text>
+    <text x="589" y="70" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Pare-feu &amp; Filtrage (G06)</text>
+    <text x="589" y="94" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">DNS campus.test (G04)</text>
+    <text x="589" y="118" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="9.5" fill="#1f2937">Moodle LMS-01 (G09)</text>
+    <text x="589" y="140" text-anchor="middle" font-family="DejaVu Sans, Arial" font-size="8.5" fill="#4b5563">Accès Internet filtré</text>
   </svg>
 </div>
 
-<h2>1.2 Réseaux (VLAN) et adressage IP utilisés</h2>
+<h2>1.2 Référentiel VLAN et mécanisme d'attribution</h2>
 <table>
   <thead>
     <tr>
-      <th>Catégorie</th>
+      <th>Profil / Rôle</th>
       <th>VLAN</th>
       <th>Sous-réseau IPv4</th>
-      <th>Réseau Wi-Fi associé</th>
+      <th>Mécanisme d'attribution</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Administration</td>
-      <td>VLAN 10</td>
+      <td>10</td>
       <td><code>10.10.10.0/24</code></td>
-      <td><code>UPL-Campus</code> (compte personnel)</td>
+      <td><code>UPL-Campus</code> → VLAN dynamique renvoyé par RADIUS</td>
     </tr>
     <tr>
       <td>Enseignants</td>
-      <td>VLAN 20</td>
+      <td>20</td>
       <td><code>10.10.20.0/24</code></td>
-      <td><code>UPL-Campus</code> (compte personnel)</td>
+      <td><code>UPL-Campus</code> → VLAN dynamique renvoyé par RADIUS</td>
     </tr>
     <tr>
       <td>Étudiants</td>
-      <td>VLAN 30</td>
+      <td>30</td>
       <td><code>10.10.32.0/20</code></td>
-      <td><code>UPL-Campus</code> (compte universitaire)</td>
+      <td><code>UPL-Campus</code> → VLAN dynamique renvoyé par RADIUS</td>
     </tr>
     <tr>
-      <td>Gestion des bornes</td>
-      <td>VLAN 90</td>
+      <td>Management des bornes</td>
+      <td>90</td>
       <td><code>10.10.58.0/24</code></td>
-      <td>Lien filaire vers les serveurs</td>
+      <td>Réseau filaire dédié aux bornes (non diffusé en Wi-Fi)</td>
     </tr>
     <tr>
       <td>Invités / Visiteurs</td>
-      <td>VLAN 100</td>
+      <td>100</td>
       <td><code>10.10.60.0/22</code></td>
-      <td><code>UPL-Invites</code> (Internet uniquement, campus bloqué)</td>
+      <td><code>UPL-Invites</code> → VLAN fixe 100 isolé vers Internet seul</td>
     </tr>
   </tbody>
 </table>
 
-<!-- ==================== 2. CAPTURE 1 : HEATMAP ==================== -->
+<!-- ==================== 2. COUVERTURE RADIO (SIMULÉE) ==================== -->
 <div class="figure-page">
-  <h1>2. Étude de Couverture Radio et Placement des 3 Bornes</h1>
+  <h1>2. Étude de Couverture Radio <span class="tag">SIMULATION</span></h1>
   <p>
-    Le bâtiment du campus (60 m × 35 m) a été découpé en trois zones. Nous avons placé
-    <strong>3 points d'accès</strong> : <code>AP-01</code> (Hall et Amphithéâtre), <code>AP-02</code>
-    (Salles de TD et Laboratoire) et <code>AP-03</code> (Administration et Bibliothèque).
+    La couverture a été modélisée par simulation Python (modèle de propagation intra-bâtiment
+    sur un plan de <strong>60 m × 35 m</strong>, puissance AP 20 dBm, gain antenne 4 dBi, pertes
+    murs béton 8 dB et cloisons 4 dB à 5 GHz). Les 3 bornes sont placées à :
+    <code>AP-01 (11 m ; 17,5 m)</code>, <code>AP-02 (31 m ; 18 m)</code> et <code>AP-03 (49,5 m ; 17,5 m)</code>.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_01}" alt="Carte de couverture Wi-Fi">
-    <div class="figure-caption">Figure 1 — Carte de couverture Wi-Fi avec les 3 points d'accès</div>
+    <img src="data:image/png;base64,{shot_01}" alt="Plan de couverture simulé">
+    <div class="figure-caption">Figure 1 — Simulation de couverture des 3 bornes Wi-Fi sur le bâtiment (60 m × 35 m)</div>
+  </div>
+
+  <div class="interp-box">
+    <div class="interp-title">Interprétation (Résultat de simulation)</div>
+    <p>
+      Selon ce modèle théorique, <strong>99,91 %</strong> de la surface simulée dépasse le seuil de
+      <strong>-67 dBm</strong> (seuil recommandé pour la voix et la vidéo), avec un SNR moyen simulé
+      de <strong>42,1 dB</strong>. Ces valeurs constituent une estimation préparatoire et devront
+      être confirmées par des relevés réels sur site lorsque les 3 bornes physiques seront installées.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 3. PLAN DE FRÉQUENCES ==================== -->
+<div class="figure-page">
+  <h1>3. Plan de Fréquences (2,4 GHz et 5 GHz)</h1>
+  <p>
+    Pour limiter les interférences co-canal et adjacentes entre bornes voisines, nous avons affecté
+    des canaux séparés sur les deux bandes réellement configurées dans nos fichiers <code>hostapd</code> :
+    <strong>2,4 GHz</strong> (largeur 20 MHz) et <strong>5 GHz</strong> (largeur 80 MHz, canaux 52 et
+    100 soumis aux règles DFS de détection radar). La bande 6 GHz est envisagée en perspective.
+  </p>
+
+  <div class="figure-frame">
+    <img src="data:image/png;base64,{shot_02}" alt="Plan de fréquences 2.4 et 5 GHz">
+    <div class="figure-caption">Figure 2 — Plan de réutilisation des canaux en 2,4 GHz (1, 6, 11) et 5 GHz (36, 52 DFS, 100 DFS)</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Le signal reste fort dans tout le bâtiment : <strong>99,91 %</strong> de la surface reçoit un
-      signal supérieur à <strong>-67 dBm</strong>, ce qui est idéal pour la navigation et les appels
-      vidéo. Il n'y a aucune zone sans réseau et les bornes se chevauchent légèrement au centre pour
-      faciliter le passage d'une borne à l'autre.
+      <strong>AP-01</strong> utilise les canaux 1 et 36, <strong>AP-02</strong> les canaux 6 et 52 (DFS),
+      et <strong>AP-03</strong> les canaux 11 et 100 (DFS). Ce plan est conçu pour limiter les
+      interférences entre nos propres bornes, tout en tenant compte de la présence possible d'autres
+      réseaux voisins sur le campus.
     </p>
   </div>
 </div>
 
-<!-- ==================== 3. CAPTURE 2 : PLAN DE FRÉQUENCES ==================== -->
+<!-- ==================== 4. OPENWRT + HOSTAPD (RÉEL) ==================== -->
 <div class="figure-page">
-  <h1>3. Plan de Fréquences (2,4 GHz / 5 GHz / 6 GHz)</h1>
+  <h1>4. Configuration OpenWrt, hostapd et Isolation <span class="tag">RÉEL</span></h1>
   <p>
-    Pour éviter que les 3 bornes ne se brouillent entre elles, chacune utilise des canaux séparés
-    qui ne se chevauchent pas, aussi bien en 2,4 GHz qu'en 5 GHz et 6 GHz.
+    Les configurations des 3 bornes ont été validées syntaxiquement par le binaire réel
+    <code>hostapd v2.10</code> (mode <strong>WPA2-Enterprise</strong> <code>wpa=2</code>,
+    <code>WPA-EAP / WPA-EAP-SHA256 / FT-EAP</code> avec PMF optionnel <code>ieee80211w=1</code>).
+    Les règles pare-feu ont été appliquées dans la machine virtuelle <strong>OpenWrt 23.05.5</strong>.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_02}" alt="Plan de fréquences">
-    <div class="figure-caption">Figure 2 — Répartition des canaux sans chevauchement (2,4 GHz et 5 GHz)</div>
+    <img src="data:image/png;base64,{shot_03}" alt="Configuration OpenWrt VM et hostapd">
+    <div class="figure-caption">Figure 3 — Règles UCI réelles dans OpenWrt 23.05.5 et paramètres hostapd AP-01</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      <strong>AP-01</strong> utilise les canaux 1 et 36, <strong>AP-02</strong> les canaux 6 et 52,
-      et <strong>AP-03</strong> les canaux 11 et 100. Comme aucun canal ne touche celui du voisin,
-      il n'y a pas d'interférences et le débit reste élevé même aux heures de pointe.
+      <code>UPL-Campus</code> authentifie les usagers via <code>RADIUS-01</code> (<code>10.10.56.41</code>)
+      et <code>RADIUS-02</code> (<code>10.10.56.42</code>). Sur <code>UPL-Invites</code>,
+      <code>ap_isolate=1</code> isole les clients entre eux et le pare-feu OpenWrt applique
+      <code>DROP</code> vers <code>10.10.0.0/16</code> tout en autorisant DHCP (67-68), DNS (53) et WAN.
     </p>
   </div>
 </div>
 
-<!-- ==================== 4. CAPTURE 3 : CONFIG OPENWRT / HOSTAPD ==================== -->
+<!-- ==================== 5. INTERFACE GRAPHIQUE OPENWRT LUCI ==================== -->
 <div class="figure-page">
-  <h1>4. Configuration Multi-SSID et Isolation des Visiteurs</h1>
+  <h1>5. Interface Graphique OpenWrt (LuCI Web) <span class="tag">RÉEL</span></h1>
   <p>
-    Les bornes tournent sous <strong>OpenWrt</strong> avec le service <strong>hostapd</strong>.
-    La capture montre les réglages de sécurité du réseau <code>UPL-Campus</code> (authentification
-    802.1X vers RADIUS) ainsi que la règle pare-feu qui isole les visiteurs du réseau <code>UPL-Invites</code>.
+    En complément de la configuration UCI en ligne de commande, l'administration graphique
+    <strong>LuCI</strong> de la machine virtuelle OpenWrt 23.05.5 est active sur le port local
+    <code>18088</code> pour visualiser et gérer les interfaces, les VLANs et le pare-feu.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_03}" alt="Configuration OpenWrt et hostapd">
-    <div class="figure-caption">Figure 3 — Paramètres de sécurité sur AP-01 et blocage pare-feu du VLAN 100</div>
+    <img src="data:image/png;base64,{shot_07}" alt="OpenWrt LuCI Web Interface">
+    <div class="figure-caption">Figure 4 — Accès à l'interface Web graphique OpenWrt LuCI (http://127.0.0.1:18088)</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Le réseau <code>UPL-Campus</code> oblige chaque appareil à passer par le serveur RADIUS
-      (<code>10.10.56.41</code> et secours <code>10.10.56.42</code>). Pour les visiteurs sur
-      <code>UPL-Invites</code>, la règle <code>DROP</code> bloque tout accès vers le réseau interne
-      du campus (<code>10.10.0.0/16</code>) afin de protéger les serveurs de l'école.
+      L'interface LuCI répond en HTTP 200 sur l'environnement de laboratoire, permettant aux
+      administrateurs de vérifier visuellement l'état des interfaces réseau et des règles de sécurité.
     </p>
   </div>
 </div>
 
-<!-- ==================== 5. CAPTURE 4 : AUTHENTIFICATION RADIUS ==================== -->
+<!-- ==================== 6. FREERADIUS 3.x (RÉEL) ==================== -->
 <div class="figure-page">
-  <h1>5. Authentification RADIUS et Secours en Cas de Panne</h1>
+  <h1>6. Serveurs FreeRADIUS 3.x : Authentification et Secours <span class="tag">RÉEL</span></h1>
   <p>
-    Cette capture montre les tests réels envoyés au serveur RADIUS : connexion d'une étudiante,
-    connexion d'un enseignant, refus d'un mauvais mot de passe, puis bascule vers le serveur de
-    secours <code>RADIUS-02</code>.
+    Deux serveurs réels <strong>FreeRADIUS 3.x</strong> (<code>upl-radius-01</code> et
+    <code>upl-radius-02</code>) tournent sous Docker avec génération de certificats PKI (EAP/PEAP).
+    La capture ci-dessous montre des tests <code>radtest</code> réels (mots de passe masqués) :
+    accès accepté, accès refusé et prise de relais lors de l'arrêt de <code>upl-radius-01</code>.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_04}" alt="Tests authentification RADIUS">
-    <div class="figure-caption">Figure 4 — Vérification des comptes : accès accepté (VLAN 30/20), refusé et secours</div>
+    <img src="data:image/png;base64,{shot_04}" alt="Tests réels radtest FreeRADIUS">
+    <div class="figure-caption">Figure 5 — Tests réels radtest : Access-Accept (VLAN 30), Access-Reject et secours RADIUS-02</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Avec de bons identifiants, l'étudiante reçoit automatiquement le <strong>VLAN 30</strong> et
-      l'enseignant le <strong>VLAN 20</strong>. Un mauvais mot de passe est immédiatement refusé
-      (<code>Access-Reject</code>). Si le serveur principal <code>RADIUS-01</code> s'arrête,
-      <code>RADIUS-02</code> prend le relais sans bloquer les utilisateurs.
+      L'étudiante reçoit bien <code>Access-Accept</code> avec les attributs <code>Tunnel-Type=VLAN</code>
+      et <code>Tunnel-Private-Group-Id="30"</code>. Un mauvais mot de passe retourne
+      <code>Access-Reject</code>. Lorsque <code>upl-radius-01</code> est arrêté,
+      <code>upl-radius-02</code> répond immédiatement (<code>VLAN 20</code> pour l'enseignant).
     </p>
   </div>
 </div>
 
-<!-- ==================== 6. MOBILITÉ 802.11k/v/r (TABLEAU SIMPLE) ==================== -->
+<!-- ==================== 7. INTERFACE GRAPHIQUE FREERADIUS ==================== -->
 <div class="figure-page">
-  <h1>6. Mobilité sans Coupure (802.11k / v / r)</h1>
+  <h1>7. Interface Graphique d'Administration FreeRADIUS <span class="tag">RÉEL</span></h1>
   <p>
-    Quand un étudiant se déplace d'une borne à une autre en plein appel vidéo, le téléphone doit
-    changer de borne rapidement sans couper la connexion. Les options <strong>802.11k</strong>,
-    <strong>802.11v</strong> et <strong>802.11r</strong> préparent ce changement à l'avance.
+    Une interface Web dédiée (port <code>18090</code>) permet de consulter les comptes enregistrés,
+    leur VLAN attribué et de lancer des tests d'authentification en direct vers <code>RADIUS-01</code>
+    ou <code>RADIUS-02</code> sans utiliser le terminal.
+  </p>
+
+  <div class="figure-frame">
+    <img src="data:image/png;base64,{shot_08}" alt="FreeRADIUS Web GUI">
+    <div class="figure-caption">Figure 6 — Console graphique FreeRADIUS (comptes, VLANs et test en direct)</div>
+  </div>
+
+  <div class="interp-box">
+    <div class="interp-title">Interprétation</div>
+    <p>
+      Les trois profils de test (<code>etudiant.tracy</code>, <code>etudiant.ruth</code>,
+      <code>etudiant.koffi</code> sur VLAN 30 ; <code>prof.reseaux</code> sur VLAN 20 ;
+      <code>admin.upl</code> sur VLAN 10) sont centralisés et testables graphiquement.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== 8. ITINÉRANCE 802.11k/v/r (SIMULÉ) ==================== -->
+<div class="figure-page">
+  <h1>8. Étude de l'Itinérance 802.11k / v / r <span class="tag">SIMULATION</span></h1>
+  <p>
+    Les mécanismes <strong>802.11k</strong> (rapports de voisinage), <strong>802.11v</strong>
+    (transition BSS) et <strong>802.11r</strong> (Fast BSS Transition, <code>mobility_domain=a1b2</code>)
+    sont activés dans nos configurations <code>hostapd</code>. En l'absence de 3 bornes physiques
+    sur site, les performances de déplacement ont été évaluées par simulation Python (1 parcours
+    de 52 m à 1,2 m/s).
   </p>
 
   <table>
     <thead>
       <tr>
-        <th>Indicateur mesuré</th>
-        <th>Sans 802.11k/v/r</th>
-        <th>Avec 802.11k/v/r</th>
-        <th>Résultat</th>
+        <th>Indicateur (Simulation Python)</th>
+        <th>Sans 802.11k/v/r (estimé)</th>
+        <th>Avec 802.11k/v/r (simulé)</th>
+        <th>Statut</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Force du signal (RSSI)</strong></td>
-        <td>-39 dBm en moyenne</td>
-        <td>-39 dBm (min -55 dBm)</td>
-        <td>Signal fort partout (seuil : -67 dBm)</td>
+        <td><strong>RSSI / SNR sur le trajet</strong></td>
+        <td>-39 dBm / 56 dB</td>
+        <td>-39 dBm (min -55 dBm) / 56 dB</td>
+        <td>Simulé (à mesurer sur site)</td>
       </tr>
       <tr>
-        <td><strong>Qualité du signal (SNR)</strong></td>
-        <td>56 dB en moyenne</td>
-        <td>56 dB en moyenne</td>
-        <td>Très bonne qualité (seuil : 25 dB)</td>
-      </tr>
-      <tr>
-        <td><strong>Débit utile</strong></td>
+        <td><strong>Débit TCP estimé (HE80)</strong></td>
         <td>~600 Mbps</td>
         <td>676 Mbps en moyenne</td>
-        <td>Navigation et vidéo très fluides</td>
+        <td>Simulé (à vérifier via <code>iperf3</code>)</td>
       </tr>
       <tr>
-        <td><strong>Temps de changement de borne</strong></td>
-        <td>469 ms (coupure visible)</td>
-        <td><strong>21 à 22 ms</strong></td>
-        <td><strong>95 % plus rapide</strong> (zéro coupure)</td>
+        <td><strong>Temps de transition de borne</strong></td>
+        <td>~469 ms (ré-auth 802.1X)</td>
+        <td><strong>21 à 22 ms</strong> (Fast FT)</td>
+        <td>Simulé (traces BSSID à capturer sur site)</td>
       </tr>
     </tbody>
   </table>
@@ -551,68 +597,75 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      Sans ces options, changer de borne coupe le réseau pendant près d'une demi-seconde
-      (<strong>469 ms</strong>), ce qui coupe les appels. Avec <strong>802.11k/v/r</strong>, le
-      passage d'une borne à l'autre dure seulement <strong>21 à 22 ms</strong> (bien en dessous de
-      la limite de 50 ms) : l'étudiant garde une connexion fluide en marchant sur tout le campus.
+      Ces résultats illustrent l'intérêt théorique du mode Fast BSS Transition (802.11r) : éviter
+      de refaire tout l'échange EAP complet lors d'un changement de borne. Les mesures réelles de
+      changement de BSSID, de perte de paquets et de débit <code>iperf3</code> restent à effectuer
+      lors du déploiement sur les bornes physiques.
     </p>
   </div>
 </div>
 
-<!-- ==================== 7. CAPTURE 6 : TEST DE RÉCEPTION ==================== -->
+<!-- ==================== 9. VALIDATION AUTOMATISÉE ==================== -->
 <div class="figure-page">
-  <h1>7. Validation Finale et Test de Réception</h1>
+  <h1>9. Validation Automatisée et Test de Réception <span class="tag">TESTS LOGICIELS</span></h1>
   <p>
-    L'ensemble des vérifications automatiques contrôle la validité des configurations, l'absence
-    de mots de passe dans le dépôt Git, le bon fonctionnement de RADIUS et le test de réception
-    demandé par le cahier des charges.
+    La commande <code>python3 -m pytest -v tests/</code> exécute 12 vérifications automatisées
+    couvrant la sécurité Git, la syntaxe réelle <code>hostapd</code>, la PKI <code>openssl</code>,
+    les échanges RADIUS et l'évaluation logique des règles pare-feu.
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_06}" alt="Résultats des tests">
-    <div class="figure-caption">Figure 6 — Validation complète : 12 tests réussis sur 12</div>
+    <img src="data:image/png;base64,{shot_06}" alt="Résultats pytest 12/12">
+    <div class="figure-caption">Figure 7 — Exécution de la suite de tests automatisés : 12 tests réussis sur 12</div>
   </div>
 
   <div class="interp-box">
-    <div class="interp-title">Interprétation</div>
+    <div class="interp-title">Interprétation (Séparation tests logiciels vs essai terrain)</div>
     <p>
-      Tous les tests passent avec succès (<strong>12/12</strong>) : un étudiant s'authentifie avec
-      son compte universitaire, rejoint le <strong>VLAN 30</strong> et accède aux ressources autorisées
-      (comme Moodle), tandis qu'un visiteur sur <code>UPL-Invites</code> reste strictement isolé
-      dans le <strong>VLAN 100</strong>.
+      Les <strong>12 tests automatisés</strong> valident la cohérence complète des fichiers,
+      la génération/vérification des certificats et le comportement logique du pare-feu et de RADIUS.
+      Lors d'un premier essai physique avec un téléphone sur carte Wi-Fi USB, l'absence de serveur
+      DHCP actif sur l'interface de test a empêché l'attribution d'IP : le test de réception complet
+      avec client Wi-Fi réel, DHCP et accès Moodle reste donc à finaliser sur le banc physique complet.
     </p>
   </div>
 </div>
 
-<!-- ==================== 8. CONCLUSION & PERSPECTIVES ==================== -->
+<!-- ==================== 10. SUIVI, LIMITES & CONCLUSION ==================== -->
 <div class="figure-page">
-  <h1>8. Conclusion et Perspectives</h1>
-  <p>
-    Ce projet nous a permis de concevoir et de valider une infrastructure Wi-Fi complète et
-    sécurisée pour le <strong>Smart Campus UPL</strong>, en répondant à toutes les exigences du
-    cahier des charges du <strong>Groupe 08</strong> :
-  </p>
+  <h1>10. Bilan de Vérification, Limites et Conclusion</h1>
 
-  <div class="interp-box" style="margin-bottom: 18px;">
-    <div class="interp-title">Bilan des réalisations</div>
+  <h2>10.1 État d'avancement des livrables (Réel / Simulé / Prévu)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Élément du cahier des charges</th>
+        <th>Statut réel</th>
+        <th>Preuve disponible</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>FreeRADIUS-01/02 &amp; VLAN dynamique</td><td><strong>Réel (Docker)</strong></td><td>Conteneurs actifs, <code>radtest</code> Accept/Reject, GUI Web</td></tr>
+      <tr><td>OpenWrt 23.05.5 &amp; pare-feu VLAN 100</td><td><strong>Réel (VM QEMU)</strong></td><td>Commandes UCI vérifiées, interface Web LuCI</td></tr>
+      <tr><td>Configurations <code>hostapd</code> (3 AP)</td><td><strong>Validé (syntaxe)</strong></td><td>Parseur réel <code>hostapd v2.10</code> (0 erreur)</td></tr>
+      <tr><td>Couverture radio (99,91 %)</td><td><strong>Simulé</strong></td><td>Script Python (modèle 60 × 35 m)</td></tr>
+      <tr><td>Itinérance 802.11k/v/r &amp; débits</td><td><strong>Simulé / Activé</strong></td><td>Activé dans <code>hostapd</code> ; temps mesurés en simulation</td></tr>
+      <tr><td>Test de réception client Wi-Fi réel</td><td><strong>Partiel / À finaliser</strong></td><td>Test logiciel OK ; essai téléphone bloqué sans DHCP actif</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.2 Limites du prototype et Perspectives</h2>
+  <div class="interp-box">
+    <div class="interp-title">Limites identifiées &amp; Suite du déploiement</div>
     <p>
-      • <strong>Couverture et fréquences :</strong> 3 points d'accès bien placés assurent une couverture
-      de 99,91 % sans interférences entre canaux.<br>
-      • <strong>Sécurité et séparation des réseaux :</strong> <code>UPL-Campus</code> authentifie chaque
-      utilisateur via RADIUS (VLAN 10, 20, 30), tandis que <code>UPL-Invites</code> isole les visiteurs
-      dans le VLAN 100.<br>
-      • <strong>Mobilité fluide :</strong> l'activation de 802.11k/v/r réduit le temps de changement
-      de borne à environ 22 ms, garantissant la continuité des appels et des cours en ligne.
+      • <strong>Limites :</strong> Un seul adaptateur Wi-Fi USB physique (2,4 GHz) disponible lors des
+      essais, ne permettant pas de tester physiquement le roaming entre 3 bornes 5 GHz ni le débit
+      <code>iperf3</code> multi-bornes.<br>
+      • <strong>Perspectives :</strong> Finaliser l'essai terrain avec serveur DHCP actif, réaliser
+      des mesures <code>iperf3</code> et traces BSSID sur 3 bornes physiques, puis déployer en
+      perspective le portail captif invités et la bande 6 GHz (Wi-Fi 6E/7).
     </p>
   </div>
-
-  <h2>Perspectives d'évolution</h2>
-  <p>
-    Pour aller plus loin lors du déploiement grandeur nature sur le campus, l'infrastructure pourra
-    être enrichie par un portail captif personnalisé pour les visiteurs, l'extension vers la bande
-    6 GHz (Wi-Fi 6E / Wi-Fi 7) dans les amphithéâtres à très forte densité, ainsi que le suivi en
-    temps réel de la charge radio depuis la supervision centrale du campus.
-  </p>
 </div>
 
 </body>
@@ -621,4 +674,4 @@ HTML_CONTENT = f"""<!DOCTYPE html>
 
 DOCS_DIR.mkdir(parents=True, exist_ok=True)
 weasyprint.HTML(string=HTML_CONTENT).write_pdf(str(OUTPUT_PDF))
-print(f"Rapport PDF épuré généré : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
+print(f"Rapport corrigé généré : {OUTPUT_PDF} ({OUTPUT_PDF.stat().st_size} octets)")
