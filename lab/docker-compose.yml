@@ -42,6 +42,22 @@ services:
         ipv4_address: 172.28.56.51
     restart: unless-stopped
 
+  freeradius-gui:
+    image: upl-freeradius-gui
+    build:
+      context: ./freeradius_gui
+    container_name: upl-freeradius-gui
+    env_file:
+      - ../.env
+    ports:
+      - "18090:8090"
+    networks:
+      upl_campus_net:
+        ipv4_address: 172.28.56.45
+    depends_on:
+      - radius-01
+    restart: unless-stopped
+
 networks:
   upl_campus_net:
     driver: bridge
