@@ -36,6 +36,8 @@ shot_03 = img_to_b64(SHOTS_DIR / "03_config_openwrt_hostapd.png")
 shot_04 = img_to_b64(SHOTS_DIR / "04_auth_radius_accept_reject.png")
 shot_06 = img_to_b64(SHOTS_DIR / "06_test_reception_pytest.png")
 shot_07 = img_to_b64(SHOTS_DIR / "07_openwrt_luci_web.png")
+shot_07b = img_to_b64(SHOTS_DIR / "07b_openwrt_luci_security.png")
+shot_07c = img_to_b64(SHOTS_DIR / "07c_openwrt_luci_firewall.png")
 shot_08 = img_to_b64(SHOTS_DIR / "08_freeradius_web_gui.png")
 
 HTML_CONTENT = f"""<!DOCTYPE html>
@@ -479,26 +481,46 @@ HTML_CONTENT = f"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ==================== 5. INTERFACE GRAPHIQUE OPENWRT LUCI ==================== -->
+<!-- ==================== 5. INTERFACES GRAPHIQUES OPENWRT LUCI ==================== -->
 <div class="figure-page">
-  <h1>5. Interface Graphique OpenWrt (LuCI Web) <span class="tag">RÉEL</span></h1>
+  <h1>5. OpenWrt LuCI : Configuration Graphique Wi-Fi <span class="tag">RÉEL</span></h1>
   <p>
-    En complément de la configuration UCI en ligne de commande, l'administration graphique
-    <strong>LuCI</strong> de la machine virtuelle OpenWrt 23.05.5 est active sur le port local
-    <code>18088</code> pour visualiser et gérer les interfaces, les VLANs et le pare-feu.
+    La configuration sans fil a été déployée et vérifiée dans l'interface Web graphique
+    <strong>OpenWrt 23.05.5 LuCI</strong> (`Network → Wireless`) avec les deux SSID demandés :
+    <code>UPL-Campus</code> (5 GHz, canal 36, rattaché au réseau <code>vlan30</code>) et
+    <code>UPL-Invites</code> (rattaché au réseau <code>vlan100</code> avec isolation).
   </p>
 
   <div class="figure-frame">
-    <img src="data:image/png;base64,{shot_07}" alt="OpenWrt LuCI Web Interface">
-    <div class="figure-caption">Figure 4 — Accès à l'interface Web graphique OpenWrt LuCI (http://127.0.0.1:18088)</div>
+    <img src="data:image/png;base64,{shot_07}" alt="OpenWrt LuCI Wireless Overview">
+    <div class="figure-caption">Figure 4 — OpenWrt LuCI : Vue d'ensemble Wi-Fi (SSID UPL-Campus et UPL-Invites)</div>
   </div>
 
   <div class="interp-box">
     <div class="interp-title">Interprétation</div>
     <p>
-      L'interface LuCI répond en HTTP 200 sur l'environnement de laboratoire, permettant aux
-      administrateurs de vérifier visuellement l'état des interfaces réseau et des règles de sécurité.
+      Les deux réseaux sans fil apparaissent sur la radio <code>radio0</code> en mode Point d'Accès
+      (<code>Master</code>), permettant de gérer séparément le réseau du campus et le réseau invité.
     </p>
+  </div>
+</div>
+
+<div class="figure-page">
+  <h1>5.1 OpenWrt LuCI : Paramètres UPL-Campus &amp; Pare-feu <span class="tag">RÉEL</span></h1>
+  <p>
+    L'interface graphique confirme les paramètres radio de <code>UPL-Campus</code> (bande 5 GHz,
+    canal 36, VLAN 30) ainsi que la règle pare-feu <code>Block-Invites-To-Internal-Campus</code>
+    qui bloque le trafic de la zone <code>invites</code> vers <code>10.10.0.0/16</code>.
+  </p>
+
+  <div class="figure-frame">
+    <img src="data:image/png;base64,{shot_07b}" alt="OpenWrt LuCI UPL-Campus Config" style="max-height:95mm;">
+    <div class="figure-caption">Figure 4b — Configuration graphique de l'interface UPL-Campus (5 GHz, canal 36, VLAN 30)</div>
+  </div>
+
+  <div class="figure-frame">
+    <img src="data:image/png;base64,{shot_07c}" alt="OpenWrt LuCI Firewall Rules" style="max-height:95mm;">
+    <div class="figure-caption">Figure 4c — Règle pare-feu LuCI : Block-Invites-To-Internal-Campus (Drop forward)</div>
   </div>
 </div>
 
