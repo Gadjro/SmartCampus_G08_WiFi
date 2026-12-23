@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/mnt/sauvegarde/SmartCampus_G08_WiFi")
+ROOT = Path(__file__).resolve().parent.parent.parent
 SHOTS = ROOT / "screenshots"
 SHOTS.mkdir(parents=True, exist_ok=True)
 

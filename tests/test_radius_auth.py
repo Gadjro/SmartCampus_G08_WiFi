@@ -39,20 +39,15 @@ def radius_cluster():
 
 
 def test_pki_generation_and_verification(tmp_path):
+    sys.path.insert(0, str(ROOT / "lab" / "pki"))
+    from generate_pki import generate_pki, verify_cert_signed_by_ca
+
     cert_dir = tmp_path / "certs"
-    res = subprocess.run(
-        ["bash", str(ROOT / "lab" / "pki" / "generate_pki.sh"), str(cert_dir)],
-        capture_output=True, text=True, check=False
-    )
-    assert res.returncode == 0, res.stderr
+    generate_pki(cert_dir)
     for f in ["ca.pem", "server.pem", "client.pem"]:
         assert (cert_dir / f).exists()
-    ver = subprocess.run(
-        ["openssl", "verify", "-CAfile", str(cert_dir / "ca.pem"), str(cert_dir / "client.pem")],
-        capture_output=True, text=True, check=False
-    )
-    assert ver.returncode == 0
-    assert "OK" in ver.stdout
+    assert verify_cert_signed_by_ca(cert_dir / "ca.pem", cert_dir / "client.pem")
+    assert verify_cert_signed_by_ca(cert_dir / "ca.pem", cert_dir / "server.pem")
 
 
 def test_student_authentication_receives_vlan30(radius_cluster):

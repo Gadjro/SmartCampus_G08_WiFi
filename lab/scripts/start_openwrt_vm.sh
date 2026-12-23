@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # Démarrage de la machine virtuelle OpenWrt 23.05.5 (x86_64) dans QEMU
-# Stockée sur /mnt/sauvegarde (aucun espace consommé sur /)
-# Accès SSH : ssh -p 2222 root@127.0.0.1
-# Accès LuCI Web : http://127.0.0.1:8088
+# Accès SSH : ssh -p 12222 root@127.0.0.1
+# Accès LuCI Web : http://127.0.0.1:18088/cgi-bin/luci/
 # ==============================================================================
 set -euo pipefail
 

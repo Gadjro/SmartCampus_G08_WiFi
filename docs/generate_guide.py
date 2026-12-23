@@ -9,12 +9,12 @@ import base64
 from pathlib import Path
 import weasyprint
 
-BASE_DIR = Path("/mnt/sauvegarde/SmartCampus_G08_WiFi")
+BASE_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = BASE_DIR / "docs"
 OUTPUT_PDF = DOCS_DIR / "Guide_Explication_Projet_G08.pdf"
 
-LOGO_LEFT = "/home/marcandre8/.gemini/antigravity/brain/910fa43e-8e0c-439e-8d17-05e01033e474/.user_uploaded/media_1797552829869.png"
-LOGO_RIGHT = "/home/marcandre8/.gemini/antigravity/brain/910fa43e-8e0c-439e-8d17-05e01033e474/.user_uploaded/media_1797552851605.png"
+LOGO_LEFT = DOCS_DIR / "assets" / "logo_left.png"
+LOGO_RIGHT = DOCS_DIR / "assets" / "logo_right.png"
 
 
 def img_to_b64(path: str) -> str:

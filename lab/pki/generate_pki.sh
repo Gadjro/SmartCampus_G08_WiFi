@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CERT_DIR="${1:-/mnt/sauvegarde/SmartCampus_G08_WiFi/lab/certs}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CERT_DIR="${1:-${SCRIPT_DIR}/../certs}"
 mkdir -p "$CERT_DIR"
 
 if [ ! -f "$CERT_DIR/ca.pem" ]; then

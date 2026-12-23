@@ -7,7 +7,16 @@ import os
 import socket
 import struct
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs
+
+_ENV_FILE = Path(__file__).resolve().parent.parent.parent / ".env"
+if _ENV_FILE.exists():
+    for _line in _ENV_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+        _s = _line.strip()
+        if _s and not _s.startswith("#") and "=" in _s:
+            _k, _v = _s.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
 
 RADIUS_HOST = os.environ.get("RADIUS_HOST", "127.0.0.1")
 RADIUS_PORT = int(os.environ.get("RADIUS_PORT", "1812"))

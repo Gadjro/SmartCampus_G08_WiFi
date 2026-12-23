@@ -1,0 +1,271 @@
+{
+  "project": "Smart Campus UPL — Groupe 08 : Réseau Wi-Fi & Mobilité",
+  "institution": "UTT LOKO — Licence 3 Réseaux & Télécommunications (2025–2026)",
+  "authors": ["Brou Tracy", "Zao Ruth"],
+  "fps": 60,
+  "totalDuration": 150,
+  "scenes": [
+    {
+      "id": 1,
+      "code": "S01",
+      "kicker": "Introduction · Smart Campus UPL",
+      "title": "Une matinée sur le campus connecté",
+      "subtitle": "2 100 m² couverts en Wi-Fi 6 sécurisé, sans coupure.",
+      "start": 0,
+      "end": 12,
+      "transitionIn": "iris",
+      "explainerMode": "overview",
+      "camera": { "pos": [30, 34, 48], "target": [30, 1.5, 17.5] },
+      "tracy": { "x": 6, "z": 24 },
+      "beats": [
+        { "t0": 0.6, "t1": 6.2, "speaker": "Tracy", "action": "campus-reveal", "voice": "Bonjour ! Je suis Tracy. Avec Ruth, nous avons conçu l'architecture Wi-Fi et mobilité du Smart Campus UPL à l'UTT LOKO." },
+        { "t0": 6.5, "t1": 11.4, "speaker": "Ruth", "action": "four-pillars", "voice": "Notre défi : couvrir 2 100 mètres carrés avec identité 802.1X, isolation invités et itinérance sans coupure." }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "S02",
+      "kicker": "Ingénierie RF · 60 m × 35 m",
+      "title": "Trois bornes Wi-Fi 6 calibrées",
+      "subtitle": "99,91 % de couverture ≥ -67 dBm, SNR moyen 42,13 dB.",
+      "start": 12,
+      "end": 27,
+      "transitionIn": "wipe",
+      "explainerMode": "coverage",
+      "camera": { "pos": [30, 40, 38], "target": [30, 1, 17.5] },
+      "tracy": { "x": 11, "z": 21 },
+      "beats": [
+        { "t0": 12.5, "t1": 19.2, "speaker": "Ruth", "action": "drop-aps", "voice": "Nous déployons trois bornes au plafond : AP-01 dans le Hall, AP-02 au Labo Réseaux, et AP-03 à la Bibliothèque." },
+        { "t0": 19.5, "t1": 26.3, "speaker": "Tracy", "action": "rf-coverage", "voice": "Même à travers le béton à moins 8 dB et les cloisons vitrées, 99,91 % du bâtiment dépasse le seuil visio de moins 67 dBm." }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "S03",
+      "kicker": "Plan de Fréquences · Zéro Interférence",
+      "title": "Canaux orthogonaux 2,4 & 5 GHz",
+      "subtitle": "1 / 6 / 11 (20 MHz) · 36 / 52 DFS / 100 DFS (80 MHz).",
+      "start": 27,
+      "end": 41,
+      "transitionIn": "curtain",
+      "explainerMode": "spectrum",
+      "camera": { "pos": [30, 36, 44], "target": [30, 2, 17.5] },
+      "tracy": { "x": 20, "z": 18 },
+      "beats": [
+        { "t0": 27.5, "t1": 34.0, "speaker": "Tracy", "action": "channels-24-5", "voice": "Pour éviter toute interférence co-canal, les bornes utilisent les canaux 1, 6 et 11 en 2,4 GHz, et 36, 52 et 100 en 5 GHz." },
+        { "t0": 34.3, "t1": 40.4, "speaker": "Ruth", "action": "dfs-radar", "voice": "Sur 52 et 100, la surveillance radar DFS protège les bandes météo tout en libérant 80 MHz de largeur de bande." }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "S04",
+      "kicker": "Intégration · Cœur Campus",
+      "title": "Un réseau pensé en écosystème",
+      "subtitle": "Trunk 802.1Q relié aux groupes G01, G03, G04, G06, G07 et G09.",
+      "start": 41,
+      "end": 55,
+      "transitionIn": "shared",
+      "explainerMode": "ecosystem",
+      "camera": { "pos": [30, 26, 26], "target": [30, 2, 5] },
+      "tracy": { "x": 29, "z": 16 },
+      "beats": [
+        { "t0": 41.5, "t1": 48.0, "speaker": "Ruth", "action": "trunk-cables", "voice": "Chaque borne remonte en lien Trunk 802.1Q vers le cœur de réseau du Groupe 01 qui transporte nos quatre VLAN." },
+        { "t0": 48.3, "t1": 54.4, "speaker": "Tracy", "action": "partner-nodes", "voice": "Le Groupe 07 authentifie via RADIUS, le 03 distribue le DHCP, le 06 filtre le trafic, et le 09 héberge Moodle." }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "S05",
+      "kicker": "Sécurité · UPL-Campus (802.1X)",
+      "title": "Un seul SSID, trois VLAN dynamiques",
+      "subtitle": "WPA2-Enterprise + PMF 802.11w → VLAN 10, 20 ou 30 par RADIUS.",
+      "start": 55,
+      "end": 71,
+      "transitionIn": "iris",
+      "explainerMode": "radius",
+      "camera": { "pos": [22, 24, 34], "target": [26, 1.5, 16] },
+      "tracy": { "x": 15, "z": 18 },
+      "beats": [
+        { "t0": 55.5, "t1": 62.8, "speaker": "Tracy", "action": "eapol-start", "voice": "Sur UPL-Campus, un seul SSID suffit. Dès que je me connecte, mes identifiants passent en tunnel 802.1X protégé par PMF." },
+        { "t0": 63.1, "t1": 70.4, "speaker": "Ruth", "action": "vlan-assign", "voice": "FreeRADIUS renvoie l'attribut Tunnel-Private-Group-Id : VLAN 30 pour Tracy, VLAN 20 pour les enseignants, VLAN 10 pour l'administration." }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "S06",
+      "kicker": "Isolation · UPL-Invites (VLAN 100)",
+      "title": "Les trois boucliers du réseau invités",
+      "subtitle": "ap_isolate=1 · Pont br-vlan100 · Firewall DROP 10.10.0.0/16.",
+      "start": 71,
+      "end": 87,
+      "transitionIn": "wipe",
+      "explainerMode": "vlan100",
+      "camera": { "pos": [14, 24, 36], "target": [12, 1.5, 18] },
+      "tracy": { "x": 18, "z": 19 },
+      "beats": [
+        { "t0": 71.5, "t1": 79.0, "speaker": "Ruth", "action": "guest-shields", "voice": "Pour les visiteurs dans le Hall, UPL-Invites empile trois verrous : isolation client ap_isolate et cloisonnement strict dans le VLAN 100." },
+        { "t0": 79.3, "t1": 86.3, "speaker": "Tracy", "action": "firewall-drop", "voice": "La règle OpenWrt bloque tout accès vers 10.10.0.0/16. Le visiteur accède à Internet, mais Moodle et la baie restent inaccessibles." }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "S07",
+      "kicker": "Mobilité · Itinérance 802.11k/v/r",
+      "title": "Traverser 52 mètres en visioconférence",
+      "subtitle": "Bascule mesurée en 21,4 ms contre 469 ms sans optimisation.",
+      "start": 87,
+      "end": 105,
+      "transitionIn": "shared",
+      "explainerMode": "roaming",
+      "camera": { "pos": [30, 26, 40], "target": [30, 1.5, 18] },
+      "tracy": { "x": 8, "z": 19, "walkTo": { "x": 54, "z": 19 } },
+      "beats": [
+        { "t0": 87.5, "t1": 95.8, "speaker": "Tracy", "action": "tracy-walk", "voice": "Regardez : je traverse tout le bâtiment de l'Amphi à la Bibliothèque en plein appel visio. 802.11k et 11v préparent la borne suivante." },
+        { "t0": 96.1, "t1": 104.3, "speaker": "Ruth", "action": "fast-transition", "voice": "Grâce au Fast Transition 802.11r et au Mobility Domain a1b2, la bascule prend 21,4 millisecondes au lieu de 469, à 676 Mbps." }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "S08",
+      "kicker": "Résilience · OpenWrt & Failover",
+      "title": "Sous le capot : LuCI, hostapd & RADIUS-02",
+      "subtitle": "Haute disponibilité 10.10.56.41 → 10.10.56.42 et secrets hors Git.",
+      "start": 105,
+      "end": 121,
+      "transitionIn": "curtain",
+      "explainerMode": "luci",
+      "camera": { "pos": [36, 22, 24], "target": [34, 2, 6] },
+      "tracy": { "x": 48, "z": 19 },
+      "beats": [
+        { "t0": 105.5, "t1": 113.0, "speaker": "Ruth", "action": "luci-config", "voice": "Chaque paramètre tourne réellement sous OpenWrt 23.05.5 et hostapd, avec tous les secrets RADIUS injectés proprement depuis .env." },
+        { "t0": 113.3, "t1": 120.4, "speaker": "Tracy", "action": "radius-failover", "voice": "Si RADIUS-01 tombe en panne, la borne bascule automatiquement vers RADIUS-02 en 10.10.56.42 : Ruth reste connectée sans interruption." }
+      ]
+    },
+    {
+      "id": 9,
+      "code": "S09",
+      "kicker": "Validation · Rigueur d'Ingénieur",
+      "title": "12 tests automatisés validés sur 12",
+      "subtitle": "Transparence totale entre preuve réelle OpenWrt et modélisation Python.",
+      "start": 121,
+      "end": 136,
+      "transitionIn": "iris",
+      "explainerMode": "validation",
+      "camera": { "pos": [30, 38, 46], "target": [30, 1.5, 17.5] },
+      "tracy": { "x": 31, "z": 20 },
+      "beats": [
+        { "t0": 121.5, "t1": 128.8, "speaker": "Tracy", "action": "pytest-12", "voice": "Notre suite pytest valide 12 contrôles sur 12 : syntaxe UCI, sécurité hostapd, isolation pare-feu, RADIUS et couverture radio." },
+        { "t0": 129.1, "t1": 135.4, "speaker": "Ruth", "action": "real-vs-sim", "voice": "Et nous distinguons honnêtement ce qui est exécuté en VM OpenWrt réelle de ce qui est modélisé mathématiquement en Python." }
+      ]
+    },
+    {
+      "id": 10,
+      "code": "S10",
+      "kicker": "Conclusion · À Vous de Manipuler",
+      "title": "Smart Campus UPL — Groupe 08",
+      "subtitle": "Brou Tracy & Zao Ruth · UTT LOKO · Licence 3 R&T.",
+      "start": 136,
+      "end": 150,
+      "transitionIn": "shared",
+      "explainerMode": "outro",
+      "camera": { "pos": [30, 32, 50], "target": [30, 1.5, 17.5] },
+      "tracy": { "x": 28, "z": 22 },
+      "beats": [
+        { "t0": 136.6, "t1": 143.0, "speaker": "Tracy", "action": "signature-card", "voice": "C'était le projet Wi-Fi et Mobilité du Groupe 08, réalisé par Brou Tracy et Zao Ruth à l'UTT LOKO." },
+        { "t0": 143.3, "t1": 149.2, "speaker": "Ruth", "action": "cta-sandbox", "voice": "Maintenant, prenez les commandes : déplacez Tracy en 3D, testez FreeRADIUS ou lancez l'atelier guidé !" }
+      ]
+    }
+  ],
+  "glossary": [
+    { "id": "8021x", "term": "802.1X / EAP", "short": "Authentification port par port via RADIUS avant tout accès réseau.", "mode": "radius", "detail": "Sur UPL-Campus, le terminal prouve son identité auprès de FreeRADIUS (10.10.56.41) avant d'obtenir son VLAN." },
+    { "id": "radius", "term": "FreeRADIUS", "short": "Serveur AAA (10.10.56.41 & .42) qui vérifie les comptes et attribue les VLAN.", "mode": "radius", "detail": "Renvoie Access-Accept avec Tunnel-Private-Group-Id (10, 20 ou 30) ou Access-Reject si inconnu." },
+    { "id": "dynvlan", "term": "VLAN Dynamique", "short": "Un seul SSID UPL-Campus aiguille chaque profil vers son VLAN isolé.", "mode": "radius", "detail": "Évite la multiplication des SSID (overhead Beacons) : Admin→10, Enseignants→20, Étudiants→30." },
+    { "id": "80211r", "term": "802.11r (Fast Transition)", "short": "Réduit la bascule entre bornes de 469 ms à 21,4 ms.", "mode": "roaming", "detail": "Partage la clé de session dans le Mobility Domain a1b2 pour éviter une ré-authentification 802.1X complète." },
+    { "id": "80211k", "term": "802.11k (Neighbor Report)", "short": "La borne donne au client la liste des bornes voisines à l'avance.", "mode": "roaming", "detail": "Évite au smartphone de scanner tous les canaux à l'aveugle quand le signal baisse." },
+    { "id": "80211v", "term": "802.11v (BSS Transition)", "short": "Suggère au client de basculer dès que son RSSI passe sous -67 dBm.", "mode": "roaming", "detail": "Empêche le phénomène de 'sticky client' qui reste collé à une borne lointaine." },
+    { "id": "pmf", "term": "PMF (802.11w)", "short": "Chiffre les trames de gestion Wi-Fi contre les attaques Deauth.", "mode": "radius", "detail": "Obligatoire en WPA3 et activé en WPA2-Enterprise (ieee80211w=1) sur UPL-Campus." },
+    { "id": "dfs", "term": "Canaux DFS (52 & 100)", "short": "Canaux 5 GHz avec détection de radars météo (Dynamic Frequency Selection).", "mode": "spectrum", "detail": "Permet d'avoir 3 canaux non chevauchants de 80 MHz (36, 52, 100) dans le bâtiment." },
+    { "id": "apisolate", "term": "ap_isolate=1", "short": "Empêche deux visiteurs sur la même borne de communiquer entre eux.", "mode": "vlan100", "detail": "Premier bouclier du réseau UPL-Invites contre le spoofing ou scan latéral." },
+    { "id": "rssi", "term": "RSSI & SNR", "short": "Puissance reçue (dBm) et rapport signal/bruit (dB).", "mode": "coverage", "detail": "Objectif VoIP/Visio : RSSI ≥ -67 dBm. Notre campus atteint 99,91 % et 42,13 dB de SNR moyen." },
+    { "id": "trunk", "term": "Trunk 802.1Q", "short": "Lien Ethernet tagué transportant les VLAN 10, 20, 30 et 100.", "mode": "ecosystem", "detail": "Relie AP-01, AP-02 et AP-03 au switch cœur du Groupe 01." },
+    { "id": "md", "term": "Mobility Domain (a1b2)", "short": "Identifiant hexadécimal partagé par les 3 bornes pour 802.11r.", "mode": "roaming", "detail": "Toutes les bornes UPL-Campus partagent mobility_domain=a1b2 pour autoriser le roaming rapide." },
+    { "id": "hostapd", "term": "hostapd v2.10", "short": "Démon Linux/OpenWrt qui gère les points d'accès WPA2-Enterprise et 11r.", "mode": "luci", "detail": "Pilote la radio, l'échange EAPoL avec FreeRADIUS et le balisage dynamique des VLAN." },
+    { "id": "luci", "term": "OpenWrt 23.05.5 LuCI", "short": "Interface web d'administration de nos bornes Wi-Fi virtuelles.", "mode": "luci", "detail": "Permet de configurer graphiquement Wireless Security, WLAN Roaming et Traffic Rules." },
+    { "id": "failover", "term": "Failover RADIUS-02", "short": "Bascule automatique de 10.10.56.41 vers 10.10.56.42 en cas de panne.", "mode": "radius", "detail": "Garantit la continuité de connexion des étudiants et enseignants même si le serveur primaire s'arrête." }
+  ],
+  "workshops": [
+    {
+      "id": "w1",
+      "step": 1,
+      "title": "Éliminer les interférences 2,4 GHz",
+      "objective": "Choisis le bon plan de canaux non chevauchants pour AP-01, AP-02 et AP-03.",
+      "mode": "spectrum",
+      "param": "channels24",
+      "options": [
+        { "value": "1-1-1", "label": "Canaux 1 / 1 / 1 (Identiques)", "correct": false, "consequence": "Collision co-canal immédiate ! AP-01 et AP-02 se brouillent dans la zone centrale, divisant le débit par deux.", "hint": "En 2,4 GHz, seuls trois canaux ne se chevauchent pas du tout : 1, 6 et 11." },
+        { "value": "1-3-5", "label": "Canaux 1 / 3 / 5 (Adjacents)", "correct": false, "consequence": "Interférence adjacente sévère ! Chaque canal fait 20 MHz de large et déborde sur ses voisins.", "hint": "Il faut espacer les canaux de 5 numéros : sélectionne 1 / 6 / 11." },
+        { "value": "1-6-11", "label": "Canaux 1 / 6 / 11 (Orthogonaux)", "correct": true, "consequence": "Parfait ! Zéro chevauchement spectral entre le Hall, le Labo et la Bibliothèque.", "hint": "Plan RF optimal validé." }
+      ]
+    },
+    {
+      "id": "w2",
+      "step": 2,
+      "title": "Activer le VLAN Dynamique 802.1X",
+      "objective": "Configure hostapd sur UPL-Campus pour que FreeRADIUS assigne les VLAN 10, 20 et 30.",
+      "mode": "radius",
+      "param": "dynamicVlan",
+      "options": [
+        { "value": "0", "label": "dynamic_vlan=0 (Désactivé)", "correct": false, "consequence": "Tout le monde tombe dans le même réseau plat ! Un étudiant voit les machines de l'administration.", "hint": "Active dynamic_vlan=1 (optionnel/requis) pour lire Tunnel-Private-Group-Id depuis RADIUS." },
+        { "value": "1", "label": "dynamic_vlan=1 + auth_server 10.10.56.41", "correct": true, "consequence": "Bravo ! Tracy bascule automatiquement en VLAN 30, le Professeur en VLAN 20 et l'Admin en VLAN 10.", "hint": "Aiguillage 802.1X opérationnel." }
+      ]
+    },
+    {
+      "id": "w3",
+      "step": 3,
+      "title": "Verrouiller l'isolation client Invités",
+      "objective": "Empêche deux visiteurs connectés sur UPL-Invites de se scanner entre eux.",
+      "mode": "vlan100",
+      "param": "apIsolate",
+      "options": [
+        { "value": "0", "label": "ap_isolate=0 (Trafic peer-to-peer libre)", "correct": false, "consequence": "Alerte latérale ! Un visiteur malveillant dans le Hall peut scanner le téléphone d'un autre invité.", "hint": "Coche ap_isolate=1 dans OpenWrt pour bloquer toute communication directe entre clients Wi-Fi." },
+        { "value": "1", "label": "ap_isolate=1 (Isolation L2 active)", "correct": true, "consequence": "Bouclier 1 verrouillé ! Chaque invité est isolé dans sa bulle vers la passerelle.", "hint": "Isolation L2 validée." }
+      ]
+    },
+    {
+      "id": "w4",
+      "step": 4,
+      "title": "Bloquer le réseau interne depuis VLAN 100",
+      "objective": "Définis la règle pare-feu OpenWrt Traffic Rules pour UPL-Invites vers 10.10.0.0/16.",
+      "mode": "vlan100",
+      "param": "firewallRule",
+      "options": [
+        { "value": "ACCEPT", "label": "ACCEPT vers 10.10.0.0/16", "correct": false, "consequence": "Fuite critique ! Le visiteur atteint le serveur Moodle (10.10.56.51) et l'administration interne.", "hint": "La règle Block-Invites-To-Internal-Campus doit être réglée sur DROP (tout en laissant passer le WAN)." },
+        { "value": "DROP", "label": "DROP 10.10.0.0/16 + ACCEPT WAN", "correct": true, "consequence": "Sécurité totale ! Les paquets internes rebondissent sur le bouclier DROP tandis qu'Internet reste fluide.", "hint": "Les 3 boucliers VLAN 100 sont complets." }
+      ]
+    },
+    {
+      "id": "w5",
+      "step": 5,
+      "title": "Activer le Roaming Rapide pour Tracy",
+      "objective": "Permets à Tracy de traverser les 52 m sans couper sa visioconférence.",
+      "mode": "roaming",
+      "param": "roamingKvr",
+      "options": [
+        { "value": "off", "label": "Standard sans 802.11k/v/r", "correct": false, "consequence": "Coupure de 469 ms ! La visio de Tracy se fige à chaque passage entre AP-01, AP-02 et AP-03.", "hint": "Active le trio 802.11k/v/r avec mobility_domain=a1b2 pour tomber à 21,4 ms." },
+        { "value": "on", "label": "802.11k/v/r + mobility_domain=a1b2", "correct": true, "consequence": "Fluide ! Bascule mesurée à 21,4 ms — zéro micro-coupure voix ou vidéo.", "hint": "Mobilité campus validée." }
+      ]
+    },
+    {
+      "id": "w6",
+      "step": 6,
+      "title": "Assurer la Haute Disponibilité RADIUS",
+      "objective": "Que faire si RADIUS-01 (10.10.56.41) tombe en panne pendant les examens ?",
+      "mode": "luci",
+      "param": "radiusFailover",
+      "options": [
+        { "value": "single", "label": "Un seul serveur 10.10.56.41", "correct": false, "consequence": "Point de défaillance unique ! Plus aucun étudiant ne peut s'authentifier sur UPL-Campus.", "hint": "Déclare le serveur secondaire 10.10.56.42 (RADIUS-02) dans hostapd/OpenWrt." },
+        { "value": "ha", "label": "Primaire .41 + Secondaire 10.10.56.42", "correct": true, "consequence": "Résilience validée ! La bascule vers RADIUS-02 est instantanée et transparente pour Ruth.", "hint": "Atelier Groupe 08 terminé à 100 % !" }
+      ]
+    }
+  ]
+}

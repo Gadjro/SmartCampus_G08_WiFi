@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.200
+[Tracy] Bonjour ! Je suis Tracy. Avec Ruth, nous avons conçu l'architecture Wi-Fi et mobilité du Smart Campus UPL à l'UTT LOKO.
+
+00:00:06.500 --> 00:00:11.400
+[Ruth] Notre défi : couvrir 2 100 mètres carrés avec identité 802.1X, isolation invités et itinérance sans coupure.
+
+00:00:12.500 --> 00:00:19.199
+[Ruth] Nous déployons trois bornes au plafond : AP-01 dans le Hall, AP-02 au Labo Réseaux, et AP-03 à la Bibliothèque.
+
+00:00:19.500 --> 00:00:26.300
+[Tracy] Même à travers le béton à moins 8 dB et les cloisons vitrées, 99,91 % du bâtiment dépasse le seuil visio de moins 67 dBm.
+
+00:00:27.500 --> 00:00:34.000
+[Tracy] Pour éviter toute interférence co-canal, les bornes utilisent les canaux 1, 6 et 11 en 2,4 GHz, et 36, 52 et 100 en 5 GHz.
+
+00:00:34.299 --> 00:00:40.399
+[Ruth] Sur 52 et 100, la surveillance radar DFS protège les bandes météo tout en libérant 80 MHz de largeur de bande.
+
+00:00:41.500 --> 00:00:48.000
+[Ruth] Chaque borne remonte en lien Trunk 802.1Q vers le cœur de réseau du Groupe 01 qui transporte nos quatre VLAN.
+
+00:00:48.299 --> 00:00:54.399
+[Tracy] Le Groupe 07 authentifie via RADIUS, le 03 distribue le DHCP, le 06 filtre le trafic, et le 09 héberge Moodle.
+
+00:00:55.500 --> 00:01:02.799
+[Tracy] Sur UPL-Campus, un seul SSID suffit. Dès que je me connecte, mes identifiants passent en tunnel 802.1X protégé par PMF.
+
+00:01:03.100 --> 00:01:10.400
+[Ruth] FreeRADIUS renvoie l'attribut Tunnel-Private-Group-Id : VLAN 30 pour Tracy, VLAN 20 pour les enseignants, VLAN 10 pour l'administration.
+
+00:01:11.500 --> 00:01:19.000
+[Ruth] Pour les visiteurs dans le Hall, UPL-Invites empile trois verrous : isolation client ap_isolate et cloisonnement strict dans le VLAN 100.
+
+00:01:19.299 --> 00:01:26.299
+[Tracy] La règle OpenWrt bloque tout accès vers 10.10.0.0/16. Le visiteur accède à Internet, mais Moodle et la baie restent inaccessibles.
+
+00:01:27.500 --> 00:01:35.799
+[Tracy] Regardez : je traverse tout le bâtiment de l'Amphi à la Bibliothèque en plein appel visio. 802.11k et 11v préparent la borne suivante.
+
+00:01:36.099 --> 00:01:44.299
+[Ruth] Grâce au Fast Transition 802.11r et au Mobility Domain a1b2, la bascule prend 21,4 millisecondes au lieu de 469, à 676 Mbps.
+
+00:01:45.500 --> 00:01:53.000
+[Ruth] Chaque paramètre tourne réellement sous OpenWrt 23.05.5 et hostapd, avec tous les secrets RADIUS injectés proprement depuis .env.
+
+00:01:53.299 --> 00:02:00.400
+[Tracy] Si RADIUS-01 tombe en panne, la borne bascule automatiquement vers RADIUS-02 en 10.10.56.42 : Ruth reste connectée sans interruption.
+
+00:02:01.500 --> 00:02:08.800
+[Tracy] Notre suite pytest valide 12 contrôles sur 12 : syntaxe UCI, sécurité hostapd, isolation pare-feu, RADIUS et couverture radio.
+
+00:02:09.099 --> 00:02:15.400
+[Ruth] Et nous distinguons honnêtement ce qui est exécuté en VM OpenWrt réelle de ce qui est modélisé mathématiquement en Python.
+
+00:02:16.599 --> 00:02:23.000
+[Tracy] C'était le projet Wi-Fi et Mobilité du Groupe 08, réalisé par Brou Tracy et Zao Ruth à l'UTT LOKO.
+
+00:02:23.300 --> 00:02:29.199
+[Ruth] Maintenant, prenez les commandes : déplacez Tracy en 3D, testez FreeRADIUS ou lancez l'atelier guidé !

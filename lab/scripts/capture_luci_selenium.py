@@ -6,7 +6,7 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
 
-SHOTS = Path("/mnt/sauvegarde/SmartCampus_G08_WiFi/screenshots")
+SHOTS = Path(__file__).resolve().parent.parent.parent / "screenshots"
 SHOTS.mkdir(parents=True, exist_ok=True)
 
 opts = Options()

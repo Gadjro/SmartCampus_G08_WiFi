@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 import websockets
 
-SHOTS = Path("/mnt/sauvegarde/SmartCampus_G08_WiFi/screenshots")
+SHOTS = Path(__file__).resolve().parent.parent.parent / "screenshots"
 SHOTS.mkdir(parents=True, exist_ok=True)
 
 
